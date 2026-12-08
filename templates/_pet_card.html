@@ -1,0 +1,32 @@
+<div class="col-md-4 mb-4">
+  <div class="card h-100">
+    {% include "_photo.html" %}
+    <div class="card-body">
+      <h5 class="card-title">{{ pet.name }}
+        {% if pet.source == 'shelter' %}
+        <span class="badge bg-primary">&#10003; Verified Shelter</span>
+        {% else %}
+        <span class="badge verified-badge">&#10003; Verified Pet</span>
+        <span class="badge bg-secondary">DEMO</span>
+        {% endif %}
+      </h5>
+      <p class="card-text">
+        {{ pet.breed }} &middot; {{ pet.age_label }} &middot; {{ pet.gender }} &middot; {{ pet.size }}<br>
+        {{ pet.location }}<br>
+        {% if pet.source == 'shelter' %}
+        <strong>Adoption fee ${{ pet.price }}</strong> &middot; {{ pet.shelter_name }}
+        {% else %}
+        <strong>${{ pet.price }}</strong> &middot; Seller: {{ pet.seller_name }}
+        {% endif %}
+      </p>
+      <a class="btn btn-success" href="{{ url_for('pet_detail', pet_id=pet.id) }}">See {{ pet.name }}</a>
+      {% if user %}
+      <form method="post" action="{{ url_for('favorite', pet_id=pet.id) }}" class="d-inline">
+        <button class="btn btn-outline-danger" type="submit">
+          {{ '♥ Saved' if pet.id in fav_ids else '♡ Save' }}
+        </button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div>

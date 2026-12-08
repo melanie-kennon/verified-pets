@@ -1,0 +1,4 @@
+{% set img_url = url_for('static', filename='images/' + pet.photo) %}
+{% set pet_label = pet.name or pet.pet_name %}
+<img src="{{ img_url }}" class="{{ photo_class or 'card-img-top pet-photo' }}" alt="{{ pet_label }} the {{ pet.breed }}"
+     onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect width=%22400%22 height=%22300%22 fill=%22%23d9ead3%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2222%22 text-anchor=%22middle%22 fill=%22%23555%22>{{ pet_label }} - photo coming soon</text></svg>';">

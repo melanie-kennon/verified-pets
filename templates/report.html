@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Report {{ pet.name }} - Verified Pets{% endblock %}
+{% block content %}
+<h1>Report {{ pet.name }} as a scam</h1>
+<p>If something about this listing looks wrong, tell us. Our safety team
+checks every report. Never send money outside Verified Pets.</p>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">What is wrong?</label>
+    <select class="form-select" name="reason">
+      <option value="Fake photos or stolen photos">Fake photos or stolen photos</option>
+      <option value="Seller asked me to pay by gift card or wire">Seller asked me to pay by gift card or wire</option>
+      <option value="Seller asked me to pay outside Verified Pets">Seller asked me to pay outside Verified Pets</option>
+      <option value="Price is too good to be true">Price is too good to be true</option>
+      <option value="Seller will not do a video call">Seller will not do a video call</option>
+      <option value="Something else">Something else</option>
+    </select>
+  </div>
+  <button class="btn btn-danger" type="submit">Send report</button>
+  <a class="btn btn-outline-secondary" href="{{ url_for('pet_detail', pet_id=pet.id) }}">Back to {{ pet.name }}</a>
+</form>
+{% endblock %}

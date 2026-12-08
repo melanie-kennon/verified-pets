@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Sign up - Verified Pets{% endblock %}
+{% block content %}
+<h1>Sign up free</h1>
+<p>Buyers and sellers both sign up here. Sellers need an ID check before
+they can list a pet.</p>
+<form method="post" class="col-md-6">
+  <div class="mb-2"><label class="form-label">Your name</label>
+    <input class="form-control" name="name" required></div>
+  <div class="mb-2"><label class="form-label">Email</label>
+    <input class="form-control" type="email" name="email" required></div>
+  <div class="mb-2"><label class="form-label">Password</label>
+    <input class="form-control" type="password" name="password" required></div>
+  <div class="mb-2"><label class="form-label">Phone</label>
+    <input class="form-control" name="phone" placeholder="(336) 555-0000"></div>
+  <div class="mb-2"><label class="form-label">Your town</label>
+    <input class="form-control" name="location" placeholder="Eden, NC"></div>
+  <div class="mb-2"><label class="form-label">I want to</label>
+    <select class="form-select" name="role">
+      <option value="buyer">Buy a pet</option>
+      <option value="seller">Sell pets</option>
+    </select></div>
+  <button class="btn btn-success" type="submit">Create my account</button>
+</form>
+{% endblock %}

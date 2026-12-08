@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Admin - Verification Queue - Verified Pets{% endblock %}
+{% block content %}
+<h1>Admin - verification queue</h1>
+<p>Only approve a pet after the seller's ID is checked and the vet papers
+are real. Rejected pets never show up in search.</p>
+
+<h3>Pets waiting to be checked ({{ pending|length }})</h3>
+{% for p in pending %}
+<div class="card mb-3"><div class="card-body">
+  <h5>{{ p.name }} the {{ p.breed }} - ${{ p.price }}</h5>
+  <p>{{ p.age_label }} &middot; {{ p.gender }} &middot; {{ p.size }} &middot; {{ p.location }}<br>
+  Seller: {{ p.seller_name }} -
+  {% if p.id_checked %}ID checked{% else %}<strong>ID NOT checked</strong>{% endif %} &middot;
+  {% if p.phone_checked %}Phone checked{% else %}Phone not checked{% endif %}<br>
+  Vet: {{ p.vet_name }} at {{ p.vet_clinic }} on {{ p.vet_date }}<br>
+  Vaccines: {{ p.vaccines }}<br>{{ p.description }}</p>
+  <form method="post" action="{{ url_for('admin_verify', pet_id=p.id, decision='approve') }}" class="d-inline">
+    <button class="btn btn-success" type="submit">Approve - list this pet</button>
+  </form>
+  <form method="post" action="{{ url_for('admin_verify', pet_id=p.id, decision='reject') }}" class="d-inline">
+    <button class="btn btn-danger" type="submit">Reject - do not list</button>
+  </form>
+</div></div>
+{% else %}
+<p>No pets waiting. Everything is checked.</p>
+{% endfor %}
+
+<h3>Shelter check</h3>
+<p>The app checks the two real shelters' pages every day: Friends of
+Eden Animal Shelter and Rockingham County Animal Shelter. New pets get
+added, pets that are gone get marked adopted, and a pet is only marked
+adopted after it is missing from two checks in a row. If a shelter
+page cannot be reached, nothing changes for that shelter.</p>
+<form method="post" action="{{ url_for('admin_check_shelters') }}">
+  <button class="btn btn-primary" type="submit">Check shelters now</button>
+</form>
+{% if checks %}
+<table class="table mt-3">
+  <tr><th>When</th><th>Shelter</th><th>Listed</th><th>New</th><th>Changed</th><th>Adopted</th><th>Note</th></tr>
+  {% for c in checks %}
+  <tr><td>{{ c.checked_at }}</td><td>{{ c.shelter }}</td><td>{{ c.found }}</td>
+  <td>{{ c.added }}</td><td>{{ c.updated }}</td><td>{{ c.adopted }}</td>
+  <td>{{ c.note }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No shelter checks have run yet.</p>
+{% endif %}
+
+<h3>Scam reports ({{ reports|length }})</h3>
+{% for r in reports %}
+<div class="card mb-2"><div class="card-body">
+  <strong>{{ r.pet_name }}</strong> - {{ r.reason }} <small class="text-muted">{{ r.created }}</small>
+</div></div>
+{% else %}
+<p>No scam reports.</p>
+{% endfor %}
+
+<h3>All users ({{ users|length }})</h3>
+<table class="table">
+  <tr><th>Name</th><th>Email</th><th>Role</th><th>ID</th><th>Phone</th><th>Sales</th></tr>
+  {% for u in users %}
+  <tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td>
+  <td>{{ 'Yes' if u.id_checked else 'No' }}</td>
+  <td>{{ 'Yes' if u.phone_checked else 'No' }}</td><td>{{ u.past_sales }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

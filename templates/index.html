@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Find a Verified Pet - Verified Pets{% endblock %}
+{% block content %}
+<h1>Find a pet you can trust</h1>
+<p class="lead">Every pet here is verified first. Real shelter pets come from
+real shelters near Eden and are checked every day. Demo pets are
+made-up examples that show how the safe payment works. If a pet is
+not verified, it does not show up here at all.</p>
+
+<form method="get" class="card card-body mb-4">
+  <div class="row g-2">
+    <div class="col-md-3">
+      <input class="form-control" type="text" name="q" placeholder="Search name or breed"
+             value="{{ filters.q }}">
+    </div>
+    <div class="col-md-2">
+      <select class="form-select" name="species">
+        <option value="">Any species</option>
+        <option value="Dog" {% if filters.species == 'Dog' %}selected{% endif %}>Dog</option>
+        <option value="Cat" {% if filters.species == 'Cat' %}selected{% endif %}>Cat</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <select class="form-select" name="breed">
+        <option value="">Any breed</option>
+        {% for b in breeds %}
+        <option value="{{ b }}" {% if filters.breed == b %}selected{% endif %}>{{ b }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <select class="form-select" name="size">
+        <option value="">Any size</option>
+        <option value="Small" {% if filters.size == 'Small' %}selected{% endif %}>Small</option>
+        <option value="Medium" {% if filters.size == 'Medium' %}selected{% endif %}>Medium</option>
+        <option value="Large" {% if filters.size == 'Large' %}selected{% endif %}>Large</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <select class="form-select" name="location">
+        <option value="">Anywhere</option>
+        {% for loc in locations %}
+        <option value="{{ loc }}" {% if filters.location == loc %}selected{% endif %}>{{ loc }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-1">
+      <input class="form-control" type="number" name="max_price" placeholder="Max $"
+             value="{{ filters.max_price }}">
+    </div>
+  </div>
+  <div class="mt-2">
+    <button class="btn btn-success" type="submit">Search</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Clear</a>
+  </div>
+</form>
+
+<h2>Real shelter pets near Eden</h2>
+<p>These are <strong>real pets</strong> at two real shelters, checked against
+the shelters' own pages every day: Friends of Eden Animal Shelter in Eden
+and Rockingham County Animal Shelter in Reidsville. You cannot buy a
+shelter pet here — call the shelter to meet the pet and ask about
+adopting. The adoption fee is shown on each pet.</p>
+<p><strong>{{ shelter_pets|length }} real shelter pet{{ 's' if shelter_pets|length != 1 }}</strong></p>
+<div class="row">
+  {% for pet in shelter_pets %}
+  {% include "_pet_card.html" %}
+  {% else %}
+  <p>No real shelter pets match that search. Try clearing a filter.</p>
+  {% endfor %}
+</div>
+
+<h2>Demo pets — made-up examples</h2>
+<p>These pets are <strong>not real</strong>. They are made-up examples so you
+can see how the safe payment, messages and favorites work. The money
+here is pretend — no real money moves.</p>
+<p><strong>{{ demo_pets|length }} demo pet{{ 's' if demo_pets|length != 1 }}</strong></p>
+<div class="row">
+  {% for pet in demo_pets %}
+  {% include "_pet_card.html" %}
+  {% else %}
+  <p>No demo pets match that search. Try clearing a filter.</p>
+  {% endfor %}
+</div>
+{% endblock %}

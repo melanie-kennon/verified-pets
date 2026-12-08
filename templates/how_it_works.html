@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}How Verification Works - Verified Pets{% endblock %}
+{% block content %}
+<h1>How verification works</h1>
+<p class="lead">No pet shows up in search until it passes every step. That is the
+whole point of Verified Pets.</p>
+
+<div class="card mb-3"><div class="card-body">
+  <span class="step-num">1</span> <strong>Seller shows ID</strong>
+  <p>Every seller shows a photo ID and proves their phone number before
+  they can list anything. No ID, no listing.</p>
+</div></div>
+
+<div class="card mb-3"><div class="card-body">
+  <span class="step-num">2</span> <strong>A vet checks the pet</strong>
+  <p>A real vet looks at the pet, gives the vaccines it needs, and signs
+  a health form with the date. The vet's name, clinic, and check date
+  are shown right on the pet's page.</p>
+</div></div>
+
+<div class="card mb-3"><div class="card-body">
+  <span class="step-num">3</span> <strong>Live video call with the pet</strong>
+  <p>Before you pay, you can ask for a live video call so you can see
+  the pet moving around in real time. That proves the pet is real and
+  the photos are not stolen.</p>
+</div></div>
+
+<div class="card mb-3"><div class="card-body">
+  <span class="step-num">4</span> <strong>Money is held safe</strong>
+  <p>When you buy, your money goes into holding first. The seller can
+  see the money is held, but they cannot take it yet. It only moves
+  after you say the pet arrived healthy.</p>
+</div></div>
+
+<div class="card mb-3"><div class="card-body">
+  <span class="step-num">5</span> <strong>Reviews after every sale</strong>
+  <p>After every sale, the buyer leaves a review. Sellers with bad
+  reviews lose their verified badge. Good sellers build up a history
+  you can read before you buy.</p>
+</div></div>
+
+<div class="card mb-3"><div class="card-body">
+  <span class="step-num">6</span> <strong>Real shelter pets, checked every day</strong>
+  <p>Real dogs and cats from Friends of Eden Animal Shelter and
+  Rockingham County Animal Shelter are listed here too, with a
+  "Verified Shelter" badge. The app checks the shelters' own pages
+  every day: new pets get added, and pets that are gone get marked
+  adopted. You cannot buy a shelter pet here — you call the shelter
+  to adopt, and the adoption fee is shown on each pet.</p>
+</div></div>
+
+<p><a class="btn btn-success" href="{{ url_for('index') }}">Find a verified pet</a>
+<a class="btn btn-outline-secondary" href="{{ url_for('safety_tips') }}">Read the safety tips</a></p>
+{% endblock %}

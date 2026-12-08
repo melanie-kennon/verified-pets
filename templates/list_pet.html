@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}List a Pet - Verified Pets{% endblock %}
+{% block content %}
+<h1>List a pet for sale</h1>
+<p>Your listing goes to our safety team first. It only shows in search
+after the vet check and your ID check pass. That is what keeps buyers safe.</p>
+<form method="post">
+  <div class="row">
+    <div class="col-md-6 mb-2"><label class="form-label">Pet's name</label>
+      <input class="form-control" name="name" required></div>
+    <div class="col-md-6 mb-2"><label class="form-label">Species</label>
+      <select class="form-select" name="species">
+        <option value="Dog">Dog</option><option value="Cat">Cat</option>
+        <option value="Other">Other</option>
+      </select></div>
+    <div class="col-md-6 mb-2"><label class="form-label">Breed</label>
+      <input class="form-control" name="breed" required></div>
+    <div class="col-md-3 mb-2"><label class="form-label">Age in months</label>
+      <input class="form-control" type="number" name="age_months" value="3"></div>
+    <div class="col-md-3 mb-2"><label class="form-label">Age words (like "3 months")</label>
+      <input class="form-control" name="age_label" value="3 months"></div>
+    <div class="col-md-4 mb-2"><label class="form-label">Size</label>
+      <select class="form-select" name="size">
+        <option>Small</option><option>Medium</option><option>Large</option>
+      </select></div>
+    <div class="col-md-4 mb-2"><label class="form-label">Gender</label>
+      <select class="form-select" name="gender">
+        <option>Female</option><option>Male</option>
+      </select></div>
+    <div class="col-md-4 mb-2"><label class="form-label">Price ($)</label>
+      <input class="form-control" type="number" name="price" required></div>
+    <div class="col-md-6 mb-2"><label class="form-label">Your town</label>
+      <input class="form-control" name="location" placeholder="Eden, NC"></div>
+    <div class="col-md-12 mb-2"><label class="form-label">About this pet</label>
+      <textarea class="form-control" name="description" rows="3"></textarea></div>
+    <div class="col-md-6 mb-2"><label class="form-label">Vet name</label>
+      <input class="form-control" name="vet_name"></div>
+    <div class="col-md-6 mb-2"><label class="form-label">Vet clinic</label>
+      <input class="form-control" name="vet_clinic"></div>
+    <div class="col-md-6 mb-2"><label class="form-label">Vet check date</label>
+      <input class="form-control" name="vet_date" placeholder="Dec 5, 2026"></div>
+    <div class="col-md-6 mb-2"><label class="form-label">Vaccines given</label>
+      <input class="form-control" name="vaccines" placeholder="DHPP, dewormed"></div>
+  </div>
+  <button class="btn btn-success" type="submit">Send for checking</button>
+</form>
+{% endblock %}

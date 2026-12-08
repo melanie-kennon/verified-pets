@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}My Purchases - Verified Pets{% endblock %}
+{% block content %}
+<h1>My purchases - safe payment</h1>
+<p>Your money is held safe until you say the pet arrived healthy.
+Demo only - no real money moves.</p>
+
+<h3>Things I am buying</h3>
+{% for p in purchases %}
+<div class="card mb-3"><div class="card-body">
+  <div class="row">
+    <div class="col-md-2">{% set pet = p %}{% include "_photo.html" %}</div>
+    <div class="col-md-10">
+      <h5>{{ p.pet_name }} ({{ p.breed }}) - ${{ p.price }}</h5>
+      <p>Seller: {{ p.seller_name }} &middot; Status: <strong>{{ p.status }}</strong></p>
+      <p>
+        {% if p.status == 'requested' %}
+        Step 1 done: you asked to buy. Next: pay into holding.
+        <form method="post" action="{{ url_for('purchase_action', req_id=p.id, action='pay') }}" class="d-inline">
+          <button class="btn btn-success" type="submit">Pay ${{ p.price }} into holding (Demo)</button>
+        </form>
+        {% elif p.status == 'held' %}
+        Step 2 done: your money is held safe. The seller cannot take it yet.
+        When the pet arrives healthy, tap confirm.
+        <form method="post" action="{{ url_for('purchase_action', req_id=p.id, action='confirm') }}" class="d-inline">
+          <button class="btn btn-success" type="submit">Confirm pet arrived healthy - release money (Demo)</button>
+        </form>
+        {% elif p.status == 'released' %}
+        Done! You confirmed the pet arrived healthy and the money was released to the seller.
+        {% elif p.status == 'cancelled' %}
+        Cancelled. The pet is listed again.
+        {% endif %}
+      </p>
+      {% if p.status in ('requested', 'held') %}
+      <form method="post" action="{{ url_for('purchase_action', req_id=p.id, action='cancel') }}" class="d-inline">
+        <button class="btn btn-outline-danger" type="submit">Cancel this purchase</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div></div>
+{% else %}
+<p>You have not bought anything yet.</p>
+{% endfor %}
+
+<h3>Pets I sold</h3>
+{% for s in sales %}
+<div class="card mb-2"><div class="card-body">
+  <strong>{{ s.pet_name }}</strong> ({{ s.breed }}) - ${{ s.price }} &middot;
+  Buyer: {{ s.buyer_name }} &middot; Status: <strong>{{ s.status }}</strong>
+  {% if s.status == 'held' %}<br><em>The buyer's money is held safe. It releases when they confirm the pet arrived healthy.</em>{% endif %}
+</div></div>
+{% else %}
+<p>Nothing sold yet.</p>
+{% endfor %}
+{% endblock %}

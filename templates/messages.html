@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}My Messages - Verified Pets{% endblock %}
+{% block content %}
+<h1>My messages</h1>
+{% for m in messages %}
+<div class="card mb-2"><div class="card-body">
+  <strong>{{ m.sender_name }}</strong> to <strong>{{ m.receiver_name }}</strong>
+  about <a href="{{ url_for('pet_detail', pet_id=m.pet_id) }}">{{ m.pet_name }}</a><br>
+  {{ m.body }}<br><small class="text-muted">{{ m.created }}</small>
+</div></div>
+{% else %}
+<p>No messages yet. Open a pet and tap "Message the seller" to ask a question.</p>
+{% endfor %}
+{% endblock %}

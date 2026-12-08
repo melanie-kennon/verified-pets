@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Log in - Verified Pets{% endblock %}
+{% block content %}
+<h1>Log in</h1>
+<form method="post" class="col-md-6">
+  <div class="mb-2"><label class="form-label">Email</label>
+    <input class="form-control" type="email" name="email" required></div>
+  <div class="mb-2"><label class="form-label">Password</label>
+    <input class="form-control" type="password" name="password" required></div>
+  <button class="btn btn-success" type="submit">Log in</button>
+</form>
+<p class="mt-3">No account yet? <a href="{{ url_for('register') }}">Sign up free</a>.</p>
+<h3>Demo logins</h3>
+<table class="table col-md-6">
+  <tr><th>Who</th><th>Email</th><th>Password</th></tr>
+  <tr><td>Buyer</td><td>buyer@verifiedpets.com</td><td>buyer123</td></tr>
+  <tr><td>Seller (Sarah)</td><td>seller@verifiedpets.com</td><td>seller123</td></tr>
+  <tr><td>Admin</td><td>admin@verifiedpets.com</td><td>admin123</td></tr>
+</table>
+{% endblock %}

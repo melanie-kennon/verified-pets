@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}{{ pet.name }} the {{ pet.breed }} - Verified Pets{% endblock %}
+{% block content %}
+<a href="{{ url_for('index') }}">&larr; Back to all pets</a>
+<div class="row mt-3">
+  <div class="col-md-6">
+    {% set photo_class = "img-fluid rounded pet-photo-lg" %}
+    {% include "_photo.html" %}
+    <p class="mt-2 text-muted">Photo of {{ pet.name }}. Photos are checked as part of verification.</p>
+  </div>
+  <div class="col-md-6">
+    <h1>{{ pet.name }}
+      {% if pet.source == 'shelter' %}
+      <span class="badge bg-primary">&#10003; Verified Shelter</span>
+      {% else %}
+      <span class="badge verified-badge">&#10003; Verified Pet</span>
+      {% endif %}
+    </h1>
+    <p class="lead">{{ pet.breed }} &middot; {{ pet.age_label }} &middot; {{ pet.gender }} &middot; {{ pet.size }}</p>
+    {% if pet.source == 'shelter' %}
+    <h2>Adoption fee ${{ pet.price }}</h2>
+    {% else %}
+    <h2>${{ pet.price }}</h2>
+    {% endif %}
+    <p>{{ pet.location }}</p>
+    <p>{{ pet.description }}</p>
+    {% if pet.source == 'shelter' %}
+    <div class="card mb-3"><div class="card-body">
+      <h5>This is a real shelter pet</h5>
+      <p>{{ pet.shelter_name }}<br>
+      {{ pet.shelter_address }}<br>
+      <a href="tel:{{ pet.shelter_phone }}">{{ pet.shelter_phone }}</a></p>
+      <p>You cannot buy a shelter pet here. Call the shelter to meet
+      {{ pet.name }} and ask about adopting. The adoption fee is
+      ${{ pet.price }}.</p>
+      <a class="btn btn-success" href="tel:{{ pet.shelter_phone }}">Call the shelter</a>
+      <a class="btn btn-outline-success" href="{{ pet.shelter_url }}" target="_blank" rel="noopener">See {{ pet.name }} on Adopt-a-Pet</a>
+    </div></div>
+    {% if user %}
+    <form method="post" action="{{ url_for('favorite', pet_id=pet.id) }}" class="d-inline">
+      <button class="btn btn-outline-danger" type="submit">{{ '♥ Saved' if is_fav else '♡ Save to favorites' }}</button>
+    </form>
+    {% else %}
+    <p><a href="{{ url_for('login') }}">Log in</a> to save this pet.</p>
+    {% endif %}
+    {% elif user %}
+    <form method="post" action="{{ url_for('favorite', pet_id=pet.id) }}" class="d-inline">
+      <button class="btn btn-outline-danger" type="submit">{{ '♥ Saved' if is_fav else '♡ Save to favorites' }}</button>
+    </form>
+    <a class="btn btn-primary" href="{{ url_for('message_seller', pet_id=pet.id) }}">Message the seller</a>
+    {% if not my_request %}
+    <form method="post" action="{{ url_for('buy_request', pet_id=pet.id) }}" class="d-inline">
+      <button class="btn btn-success" type="submit">Buy {{ pet.name }} - ${{ pet.price }}</button>
+    </form>
+    {% else %}
+    <p class="mt-2"><strong>Your request:</strong> {{ my_request.status }}
+      <a href="{{ url_for('my_purchases') }}">See safe payment steps</a></p>
+    {% endif %}
+    {% else %}
+    <p><a href="{{ url_for('login') }}">Log in</a> to save, message, or buy.</p>
+    {% endif %}
+    <p class="mt-3"><a class="text-danger" href="{{ url_for('report_scam', pet_id=pet.id) }}">Report this listing as a scam</a></p>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-md-6">
+    <div class="card">
+      {% if pet.source == 'shelter' %}
+      <div class="card-header"><strong>What's included in the adoption fee</strong></div>
+      <div class="card-body">
+        <p><strong>Care included:</strong> {{ pet.vaccines }}<br>
+        <strong>Spayed / neutered:</strong> {{ pet.spayed_neutered }}</p>
+        <p><strong>Health note:</strong> {{ pet.health_note }}</p>
+        <p class="text-muted small">The shelter lists what the fee covers. Call the shelter to confirm the latest vet records before you visit.</p>
+      </div>
+      {% else %}
+      <div class="card-header"><strong>Vet check - {{ pet.vet_name }}</strong></div>
+      <div class="card-body">
+        <p><strong>Clinic:</strong> {{ pet.vet_clinic }}<br>
+        <strong>Checked on:</strong> {{ pet.vet_date }}<br>
+        <strong>Vaccines:</strong> {{ pet.vaccines }}<br>
+        <strong>Spayed / neutered:</strong> {{ pet.spayed_neutered }}</p>
+        <p><strong>Health note:</strong> {{ pet.health_note }}</p>
+        <p class="text-muted small">The vet signs a health form for every pet before it can be listed.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card">
+      {% if pet.source == 'shelter' %}
+      <div class="card-header"><strong>Shelter - {{ pet.shelter_name }}</strong></div>
+      <div class="card-body">
+        <p>{{ pet.shelter_address }}<br>
+        <a href="tel:{{ pet.shelter_phone }}">{{ pet.shelter_phone }}</a></p>
+        <p>This is a real animal shelter, not a private seller. The pets
+        here are checked against the shelter's own page every day.</p>
+        <a class="btn btn-outline-success" href="{{ pet.shelter_url }}" target="_blank" rel="noopener">See {{ pet.name }} on Adopt-a-Pet</a>
+      </div>
+      {% else %}
+      <div class="card-header"><strong>Seller - {{ pet.seller_name }}</strong></div>
+      <div class="card-body">
+        <p>
+          {% if pet.id_checked %}&#10003; ID checked{% else %}&#10007; ID not checked{% endif %}<br>
+          {% if pet.phone_checked %}&#10003; Phone checked{% else %}&#10007; Phone not checked{% endif %}<br>
+          <strong>{{ pet.past_sales }} past sales</strong> &middot;
+          {% if rating %}Rated {{ rating }} / 5 ({{ review_count }} reviews){% else %}No reviews yet{% endif %}<br>
+          {{ pet.seller_location }} &middot; Member since {{ pet.member_since }}
+        </p>
+        <p>{{ pet.seller_bio }}</p>
+        <a class="btn btn-outline-success" href="{{ url_for('seller_profile', seller_id=pet.seller_id) }}">See seller profile</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% if reviews %}
+<h3 class="mt-4">What past buyers said</h3>
+{% for r in reviews %}
+<div class="card mb-2"><div class="card-body">
+  <strong>{{ r.buyer_name }}</strong> - {{ r.rating }} / 5 stars ({{ r.created }})<br>{{ r.comment }}
+</div></div>
+{% endfor %}
+{% endif %}
+{% endblock %}

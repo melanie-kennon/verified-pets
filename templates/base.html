@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Verified Pets{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f6f9f4; }
+    .navbar { background: #1b5e20; }
+    .navbar a, .navbar .navbar-brand { color: #fff !important; }
+    .verified-badge { background: #1b5e20; color: #fff; font-weight: bold; }
+    .pet-photo { height: 220px; object-fit: cover; width: 100%; }
+    .pet-photo-lg { max-height: 420px; object-fit: cover; width: 100%; }
+    .demo-banner { background: #fff3cd; color: #664d03; }
+    .step-num { width: 44px; height: 44px; border-radius: 50%; background: #1b5e20;
+      color: #fff; display: inline-flex; align-items: center; justify-content: center;
+      font-weight: bold; font-size: 20px; }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('index') }}">&#10003; Verified Pets</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">Find a Pet</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('how_it_works') }}">How Verification Works</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('safety_tips') }}">Safety Tips</a></li>
+        {% if user %}
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('favorites') }}">Favorites</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('messages') }}">Messages</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('my_purchases') }}">My Purchases</a></li>
+        {% if user.role in ('seller', 'admin') %}
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('list_pet') }}">List a Pet</a></li>
+        {% endif %}
+        {% if user.role == 'admin' %}
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('admin') }}">Admin</a></li>
+        {% endif %}
+        {% endif %}
+      </ul>
+      <ul class="navbar-nav">
+        {% if user %}
+        <li class="nav-item"><span class="nav-link">Hi, {{ user.name }} ({{ user.role }})</span></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('logout') }}">Log out</a></li>
+        {% else %}
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Log in</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('register') }}">Sign up</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="demo-banner text-center py-1 small">
+  DEMO - fake pets and fake money. No real payments, no real pets for sale.
+</div>
+<div class="container my-4">
+  {% with msgs = get_flashed_messages() %}
+    {% if msgs %}
+      {% for m in msgs %}
+      <div class="alert alert-info">{{ m }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<footer class="text-center text-muted small py-3">Built by Melanie Kennon</footer>
+</body>
+</html>

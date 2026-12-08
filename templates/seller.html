@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ seller.name }} - Verified Pets{% endblock %}
+{% block content %}
+<h1>{{ seller.name }}</h1>
+<p>
+  {% if seller.id_checked %}&#10003; ID checked{% else %}&#10007; ID not checked{% endif %} &middot;
+  {% if seller.phone_checked %}&#10003; Phone checked{% else %}&#10007; Phone not checked{% endif %}<br>
+  {{ seller.location }} &middot; Member since {{ seller.member_since }} &middot;
+  <strong>{{ seller.past_sales }} past sales</strong><br>
+  {% if rating %}Rated {{ rating }} / 5 ({{ review_count }} reviews){% else %}No reviews yet{% endif %}
+</p>
+<p>{{ seller.bio }}</p>
+
+<h3>Verified pets for sale</h3>
+<div class="row">
+  {% for pet in pets %}
+  <div class="col-md-4 mb-4">
+    <div class="card h-100">
+      {% include "_photo.html" %}
+      <div class="card-body">
+        <h5 class="card-title">{{ pet.name }} <span class="badge verified-badge">&#10003; Verified Pet</span></h5>
+        <p class="card-text">{{ pet.breed }} &middot; {{ pet.age_label }} &middot; <strong>${{ pet.price }}</strong></p>
+        <a class="btn btn-success" href="{{ url_for('pet_detail', pet_id=pet.id) }}">See {{ pet.name }}</a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p>This seller has no verified pets for sale right now.</p>
+  {% endfor %}
+</div>
+
+{% if reviews %}
+<h3>Reviews</h3>
+{% for r in reviews %}
+<div class="card mb-2"><div class="card-body">
+  <strong>{{ r.buyer_name }}</strong> - {{ r.rating }} / 5 stars ({{ r.created }})<br>{{ r.comment }}
+</div></div>
+{% endfor %}
+{% endif %}
+{% endblock %}
