@@ -42,7 +42,7 @@ check("home shows Luna", b"Luna" in r.data)
 check("home shows verified badge", b"Verified Pet" in r.data)
 check("home shows real shelter pets", b"Verified Shelter" in r.data)
 check("home shows Lola the shelter cat", b"Lola" in r.data)
-check("home shows 12652 real shelter pets", b"12652 real shelter pets" in r.data)
+check("home shows 12811 real shelter pets", b"12811 real shelter pets" in r.data)
 check("home shows 6 demo pets", b"6 demo pets" in r.data)
 check("home does NOT show pending demo Rocky",
       b"$1,800" not in r.data)
@@ -211,7 +211,7 @@ with appmod.app.app_context():
         " AND external_id = '43604898'").fetchone()["id"]
     n_shelter = appmod.get_db().execute(
         "SELECT COUNT(*) FROM pets WHERE source = 'shelter'").fetchone()[0]
-check("12652 shelter pets seeded", n_shelter == 12652)
+check("12811 shelter pets seeded", n_shelter == 12811)
 r = client.get("/pet/%d" % lola_id)
 check("shelter pet page loads", r.status_code == 200)
 check("shelter page shows Verified Shelter badge",
@@ -282,6 +282,67 @@ check("admin page shows shelter checks",
       b"Friends of Eden Animal Shelter" in r.data)
 csmod.fetch_page = _orig_fetch
 csmod.download_photo = _orig_download
+
+# 17b. Search engines: robots.txt and sitemap
+import xml.etree.ElementTree as _ET  # noqa: E402
+
+_NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+
+
+def _parse_xml(data):
+    return _ET.fromstring(data)
+
+
+r = client.get("/robots.txt")
+check("robots.txt loads", r.status_code == 200)
+check("robots.txt is plain text",
+      r.mimetype == "text/plain")
+check("robots.txt allows all", b"User-agent: *" in r.data
+      and b"Allow: /" in r.data)
+check("robots.txt points at the sitemap",
+      b"Sitemap: http://localhost/sitemap.xml" in r.data)
+r = client.get("/sitemap.xml")
+check("sitemap index loads", r.status_code == 200)
+check("sitemap index is xml", r.mimetype == "application/xml")
+_index = _parse_xml(r.data)
+_index_locs = [e.text for e in _index.findall("sm:sitemap/sm:loc", _NS)]
+check("sitemap index lists the static sitemap",
+      "http://localhost/sitemap-static.xml" in _index_locs)
+check("sitemap index lists pet chunk 1",
+      "http://localhost/sitemap-pets-1.xml" in _index_locs)
+check("sitemap index lists pet chunk 2",
+      "http://localhost/sitemap-pets-2.xml" in _index_locs)
+check("sitemap index has no chunk 3",
+      "http://localhost/sitemap-pets-3.xml" not in _index_locs)
+r = client.get("/sitemap-static.xml")
+check("static sitemap loads", r.status_code == 200)
+_static = _parse_xml(r.data)
+_static_locs = [e.text for e in _static.findall("sm:url/sm:loc", _NS)]
+check("static sitemap lists the home page",
+      "http://localhost" in _static_locs)
+check("static sitemap lists how it works",
+      "http://localhost/how-verification-works" in _static_locs)
+check("static sitemap lists safety tips",
+      "http://localhost/safety-tips" in _static_locs)
+r = client.get("/sitemap-pets-1.xml")
+check("pet sitemap chunk 1 loads", r.status_code == 200)
+_chunk1 = _parse_xml(r.data)
+_chunk1_urls = _chunk1.findall("sm:url", _NS)
+check("pet sitemap chunk 1 has 10000 urls", len(_chunk1_urls) == 10000)
+_chunk1_locs = [e.text for e in _chunk1.findall("sm:url/sm:loc", _NS)]
+check("pet sitemap chunk 1 lists a real shelter pet",
+      "http://localhost/pet/%d" % lola_id in _chunk1_locs)
+check("pet sitemap chunk 1 lists no demo pet",
+      "http://localhost/pet/1" not in _chunk1_locs)
+r = client.get("/sitemap-pets-2.xml")
+check("pet sitemap chunk 2 loads", r.status_code == 200)
+_chunk2 = _parse_xml(r.data)
+_chunk2_urls = _chunk2.findall("sm:url", _NS)
+check("pet sitemap chunk 2 has 2811 urls", len(_chunk2_urls) == 2811)
+r = client.get("/sitemap-pets-3.xml")
+check("pet sitemap chunk 3 is missing", r.status_code == 404)
+r = client.get("/sitemap-pets-0.xml")
+check("pet sitemap chunk 0 is missing", r.status_code == 404)
 
 # 18. Live behaviour: no demo pets are seeded by default
 client.get("/logout")

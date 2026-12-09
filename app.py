@@ -32,7 +32,8 @@ import os
 from functools import wraps
 
 import db as dbmod
-from flask import Flask, flash, g, redirect, render_template, request, session, url_for
+from flask import (Flask, Response, abort, flash, g, redirect,
+                   render_template, request, session, url_for)
 from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
@@ -708,6 +709,97 @@ def how_it_works():
 @app.route("/safety-tips")
 def safety_tips():
     return render_template("safety.html")
+
+
+# ---------- search engines: robots.txt and sitemap ----------
+#
+# Google and Bing find the site through these. The pet list is
+# 12,652 pages, so the sitemap is split: one index, one file for
+# the fixed pages, and one file per 10,000 live shelter pets
+# (the limit per file is 50,000 URLs / 50MB). Every file is built
+# from small COUNT and paged SELECT queries, never by loading the
+# whole pet list into memory, so it stays fast on the free plan.
+
+SITEMAP_PET_CHUNK = 10000
+
+
+def _site_url():
+    # The app's own address, from the request itself.
+    return request.url_root.rstrip("/")
+
+
+def _live_shelter_pet_count(db):
+    return db.execute(
+        "SELECT COUNT(*) FROM pets WHERE source = 'shelter'"
+        " AND verified = 1 AND status = 'available'").fetchone()[0]
+
+
+@app.route("/robots.txt")
+def robots_txt():
+    text = ("User-agent: *\n"
+            "Allow: /\n"
+            "Sitemap: %s/sitemap.xml\n" % _site_url())
+    return Response(text, mimetype="text/plain")
+
+
+@app.route("/sitemap.xml")
+def sitemap_index():
+    # The chunk count comes from one COUNT query, so the index
+    # never loads the pet list.
+    db = get_db()
+    total = _live_shelter_pet_count(db)
+    chunks = max(1, -(-total // SITEMAP_PET_CHUNK))
+    base = _site_url()
+    parts = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<sitemapindex xmlns="http://www.sitemaps.org/'
+             'schemas/sitemap/0.9">',
+             "<sitemap><loc>%s/sitemap-static.xml</loc></sitemap>"
+             % base]
+    for n in range(1, chunks + 1):
+        parts.append("<sitemap><loc>%s/sitemap-pets-%d.xml</loc>"
+                     "</sitemap>" % (base, n))
+    parts.append("</sitemapindex>")
+    return Response("\n".join(parts), mimetype="application/xml")
+
+
+@app.route("/sitemap-static.xml")
+def sitemap_static():
+    base = _site_url()
+    parts = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/'
+             'sitemap/0.9">']
+    for path in ("", "/how-verification-works", "/safety-tips"):
+        parts.append("<url><loc>%s%s</loc></url>" % (base, path))
+    parts.append("</urlset>")
+    return Response("\n".join(parts), mimetype="application/xml")
+
+
+@app.route("/sitemap-pets-<int:chunk>.xml")
+def sitemap_pets(chunk):
+    db = get_db()
+    total = _live_shelter_pet_count(db)
+    chunks = max(1, -(-total // SITEMAP_PET_CHUNK))
+    if chunk < 1 or chunk > chunks:
+        abort(404)
+    offset = (chunk - 1) * SITEMAP_PET_CHUNK
+    # One page of ids at a time: 10,000 small rows, never the
+    # whole 12,652-pet list.
+    rows = db.execute(
+        "SELECT id, last_seen FROM pets WHERE source = 'shelter'"
+        " AND verified = 1 AND status = 'available'"
+        " ORDER BY id LIMIT ? OFFSET ?",
+        (SITEMAP_PET_CHUNK, offset)).fetchall()
+    base = _site_url()
+    parts = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/'
+             'sitemap/0.9">']
+    for row in rows:
+        parts.append("<url><loc>%s/pet/%d</loc>" % (base, row["id"]))
+        if row["last_seen"]:
+            parts.append("<lastmod>%s</lastmod>" % row["last_seen"])
+        parts.append("</url>")
+    parts.append("</urlset>")
+    return Response("\n".join(parts), mimetype="application/xml")
 
 
 @app.route("/seller/<int:seller_id>")

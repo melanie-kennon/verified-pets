@@ -77,14 +77,13 @@ itself.
 
 Checked live on Dec 9, 2026 on the shelters' own Adopt-a-Pet pages.
 A pet is only listed here if the shelter's page lists it right now.
-**12,652 real shelter pets from 90 shelters are listed here now**,
-every one with its own real photo. Another 175 real pets are tracked
-by the daily checker but not listed yet: 167 have no photo on the
-shelter's page, and 8 had a photo that would not download. They show
-up automatically if a photo appears.
+**12,811 real shelter pets from 90 shelters are listed here now**,
+every one with its own real photo. Another 154 real pets are tracked
+by the daily checker but not listed yet: they have no photo on the
+shelter's page. They show up automatically if a photo appears.
 
-**North Carolina — 23 shelters, 2,334 pets.** Biggest: Charlotte-
-Mecklenburg Animal Care & Control in Charlotte (287 pets), Wake
+**North Carolina — 23 shelters, 2,326 pets.** Biggest: Charlotte-
+Mecklenburg Animal Care & Control in Charlotte (288 pets), Wake
 County Animal Center in Raleigh (224), Burlington Animal Services
 (175). Also Friends of Eden in Eden ($125), Rockingham County in
 Reidsville (adult dogs $75, puppies $110, cats $15), Guilford County
@@ -92,9 +91,9 @@ in Greensboro ($75), Forsyth Humane Society in Winston-Salem,
 Person County in Roxboro ($120), Davidson County in Lexington,
 Caswell County in Yanceyville, and 13 more across the state.
 
-**Virginia — 15 shelters, 1,652 pets.** Biggest: Lynchburg Humane
-Society (496 pets), Shenandoah Valley Animal Services Center in
-Lyndhurst (165), Operation Paws for Homes in Vienna (118). Also
+**Virginia — 15 shelters, 1,684 pets.** Biggest: Lynchburg Humane
+Society (506 pets), Shenandoah Valley Animal Services Center in
+Lyndhurst (165), Operation Paws for Homes in Vienna (127). Also
 Peninsula Regional in Newport News, Lost Dog and Cat Rescue in Falls
 Church, Charlottesville-Albemarle SPCA, Isle of Wight County,
 Angels of Assisi in Roanoke, Chesapeake Animal Services, Roanoke
@@ -102,9 +101,9 @@ Regional Center, Pittsylvania Pet Center, Gloucester-Mathews Humane
 Society, Pulaski County, Martinsville Henry County SPCA, and Suffolk
 Animal Control.
 
-**South Carolina — 15 shelters, 2,039 pets.** Biggest: Pawmetto
-Lifeline in Columbia (345 pets), Jayne H. Boswell Animal Shelter in
-Florence (195), Hallie Hill Animal Sanctuary in Hollywood (175).
+**South Carolina — 15 shelters, 2,059 pets.** Biggest: Pawmetto
+Lifeline in Columbia (351 pets), Jayne H. Boswell Animal Shelter in
+Florence (195), Hallie Hill Animal Sanctuary in Hollywood (177).
 Also Darlington County Humane Society, Saint Frances Animal Center
 in Georgetown, Marlboro County Humane Society, Marion County Animal
 Shelter, Colleton County, York County Humane Society, Spartanburg
@@ -112,9 +111,9 @@ Humane Society, Foster Paws Rescue, Greenwood Humane Society,
 Florence County Animal Shelter, Animal Protection League in Hopkins,
 and Charleston Animal Society.
 
-**Tennessee — 15 shelters, 1,791 pets.** Biggest: Memphis Animal
-Services (505 pets), Humane Educational Society of Chattanooga
-(242), McKamey Animal Center in Chattanooga (191). Also
+**Tennessee — 15 shelters, 1,839 pets.** Biggest: Memphis Animal
+Services (508 pets), Humane Educational Society of Chattanooga
+(250), McKamey Animal Center in Chattanooga (201). Also
 Elizabethton-Carter County, Cookeville-Putnam County, McMinn
 Regional in Athens, Young-Williams Animal Center in Knoxville
 (including its foster homes), Metro Nashville Animal Care and
@@ -123,9 +122,9 @@ Greeneville-Greene County Humane Society, Cumberland County in
 Crossville, Williamson County in Franklin, and Jackson Animal Care
 Center.
 
-**Georgia — 22 shelters, 4,836 pets.** Biggest: DeKalb County Animal
-Services in Chamblee (970 pets), Fulton County Animal Services in
-Atlanta (843), Furkids Animal Rescue in Cumming (710). Also LifeLine
+**Georgia — 22 shelters, 4,903 pets.** Biggest: DeKalb County Animal
+Services in Chamblee (979 pets), Fulton County Animal Services in
+Atlanta (844), Furkids Animal Rescue in Cumming (719). Also LifeLine
 Animal Project in Atlanta, PAWS Humane in Columbus, Coweta County
 in Newnan, Atlanta Humane Society, Madison Oglethorpe Animal
 Shelter, Coco's Cupboard in Peachtree City, Fayette County, Toccoa-
@@ -163,6 +162,21 @@ python3 check_shelters.py
 
 Or press the **"Check shelters now"** button on the admin page in
 the app.
+
+The checker writes its updates into the local database
+(`verifiedpets.db`). The live site seeds from
+`shelter_seed_data.jsonl` on a fresh start, so after a check,
+refresh the seed or a redeploy loses the updates:
+
+```
+python3 export_seed_from_db.py
+```
+
+That rewrites the seed from the database — only pets that are
+really listed (real shelter pets, available, with their own
+real photo). It refuses to write if a listed pet's photo file
+is missing. Commit the refreshed seed file and any new photos
+in `static/images/` with the change.
 
 To run it every day on a Mac, open the Terminal and type
 `crontab -e`, then add this line (it runs at 8 in the morning):
@@ -279,6 +293,8 @@ repeated here.
 - `static/images/` — the pet photos
 - `requirements.txt` — Flask and requests
 - `check_shelters.py` — the daily shelter check (see above)
+- `export_seed_from_db.py` — refresh the seed files from the
+  database after a check, so a redeploy keeps the updates
 - `shelter_seed_data.jsonl` + `shelter_seed_users.json` — the real shelter pets, checked Dec 9, 2026
 - `build_shelter_seed.py` — rebuilds the seed data from saved pages
 - `test_app.py` — automatic tests (run with `python3 test_app.py`)
