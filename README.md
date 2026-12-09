@@ -27,48 +27,49 @@ site can say no scams at all.
 
 It was very hard to find real, honest dog listings online. Too many
 fake posts, stolen photos, and sellers who take your money and vanish.
-I wanted a place where every pet is verified before it shows up, and
-where your money is held safe until the pet is home with you, healthy.
+I wanted a place where every pet is a real pet from a real shelter or
+rescue, checked every day, and where you adopt through the shelter
+itself.
 
 ## How verification works
 
-1. **Seller shows ID.** Every seller shows a photo ID and proves their
-   phone number before they can list anything. No ID, no listing.
-2. **A vet checks the pet.** A real vet looks at the pet, gives the
-   vaccines it needs, and signs a health form with the date. The vet's
-   name, clinic, and check date are shown right on the pet's page.
-3. **Live video call with the pet.** Before you pay, you can ask for a
-   live video call so you can see the pet moving around in real time.
-4. **Money is held safe.** When you buy, your money goes into holding
-   first. The seller can see the money is held, but they cannot take
-   it yet. It only moves after you say the pet arrived healthy.
-5. **Reviews after every sale.** Sellers with bad reviews lose their
-   verified badge.
+1. **The shelter is verified first.** Every shelter and rescue on
+   this site is a real one. We check it against the shelter's own
+   listings before any of its pets show up here. No private sellers,
+   ever.
+2. **Every pet comes from the shelter itself.** Each pet is a real
+   pet at that shelter, with its own real photo, its real adoption
+   fee, and the shelter's real name, address, and phone number right
+   on the page.
+3. **Checked every day.** We check the shelters' own pages every
+   day. New pets get added, and pets that found a home come off the
+   list.
+4. **You adopt through the shelter.** You do not buy a pet on this
+   site, and no money moves here. When you find a pet you like, you
+   call the shelter to adopt. The fee shown is the shelter's own
+   adoption fee.
+5. **If a pet is not verified, it does not show up.** A pet with no
+   real photo does not get listed. A pet from anyone but a verified
+   shelter does not get listed.
 
 ## What is inside
 
 - **Find a Pet** — search only shows verified real shelter pets.
   Filter by species, breed, size, town, and max price.
-- **Pet pages** — photo, price, vet record (vet name, clinic, check
-  date, vaccines, health note, spayed / neutered), and the seller's
-  checks, past sales, and reviews. Shelter pet pages show the
-  shelter's name, address, phone, adoption fee, what the fee covers,
-  and a link to the pet's own Adopt-a-Pet page instead of a buy
-  button.
-- **Seller profiles** — ID checked, phone checked, past sales, star
-  rating, and reviews from past buyers.
+- **Pet pages** — photo, adoption fee, what the fee covers, and the
+  shelter's name, address, phone, and a link to the pet's own
+  Adopt-a-Pet page instead of a buy button.
 - **Favorites** — save pets you like.
-- **Messages** — buyers and sellers can message each other about a pet.
-- **Safe payment (demo)** — request to buy, pay into holding, confirm
-  the pet arrived healthy, money releases. Cancel any time before it
-  releases and the pet is listed again.
 - **Report a scam** — a report button on every listing, checked by the
   safety team.
-- **Safety tips** — never pay by gift card, never wire money, only pay
-  inside Verified Pets, ask for a video call, meet in a safe place.
+- **Safety tips** — never pay by gift card, never wire money, never
+  pay on this site, meet the pet at the shelter.
 - **List a Pet** — the listing form still exists for testing, but the
   live site lists verified shelters and rescues only. No individual
   seller listing is ever approved for the live site.
+- **Seller profiles, messages, and the safe-payment steps** still exist
+  in the code for testing, but the live site lists verified shelters
+  and rescues only.
 - **Admin page** — the verification queue (approve or reject a listing),
   scam reports, all users, and the shelter check (see below).
 

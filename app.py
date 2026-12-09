@@ -1,10 +1,12 @@
 """Verified Pets
 
-A pet marketplace where every pet and every seller is verified first,
-so nobody loses money to scammers. Only verified pets show up in
-search. Every pet has a vet check. Money is held safe (escrow) and
-only released to the seller after the buyer confirms the pet arrived
-healthy.
+A list of real pets from real verified shelters and rescues in
+North Carolina, Virginia, South Carolina, Tennessee and Georgia,
+checked against the shelters' own pages every day. No individual
+sellers, ever: every pet comes from a real verified shelter or
+rescue, and a pet is only listed when it has its own real photo.
+You cannot buy a pet through this app - you call the shelter to
+adopt, and the adoption fee shown is the shelter's own fee.
 
 Only real shelter pets are listed here, kept clearly apart
 from anything made up:

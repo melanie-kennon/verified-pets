@@ -78,7 +78,7 @@ check("pending pet redirects buyers", r.status_code == 302)
 # 5. How it works and safety pages load
 r = client.get("/how-verification-works")
 check("how it works loads", r.status_code == 200)
-check("how it works lists 5 steps", b"Money is held safe" in r.data)
+check("how it works lists 5 steps", b"No private sellers" in r.data)
 r = client.get("/safety-tips")
 check("safety page loads", r.status_code == 200)
 check("safety page warns about gift cards", b"gift card" in r.data)
