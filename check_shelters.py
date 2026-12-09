@@ -28,6 +28,8 @@ import os
 import re
 import sqlite3
 
+import db as dbmod
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "verifiedpets.db")
 LOG_PATH = os.path.join(BASE_DIR, "shelter_check.log")
@@ -2118,17 +2120,32 @@ def _log(line):
         f.write("[%s] %s\n" % (stamp, line))
 
 
-def run_check(db_path=None, fetcher=None, download=True, log=True):
+def run_check(db_path=None, fetcher=None, download=True, log=True,
+              conn=None):
     """Check all the shelters and update the database. Returns a short
     summary dict. Never raises for a bad page - a failed shelter is
-    logged and skipped, and the app keeps working."""
+    logged and skipped, and the app keeps working.
+
+    Give it a connection (conn) to check the database the app is
+    already using — Turso when it is configured, otherwise the local
+    file. A connection passed in is left open for the caller. With
+    no connection, it opens one itself: Turso when it is configured
+    and no path is given, otherwise the SQLite file at db_path (or
+    the default file). That path is how the tests and the standalone
+    script keep using plain local files.
+    """
     db_path = db_path or DB_PATH
     fetcher = fetcher or fetch_page
     today = datetime.date.today().isoformat()
     summary = {"added": 0, "updated": 0, "adopted": [], "failed": [],
                "held": 0}
-    conn = sqlite3.connect(db_path)
-    conn.row_factory = sqlite3.Row
+    own_conn = conn is None
+    if own_conn:
+        if db_path == DB_PATH and dbmod.using_turso():
+            conn = dbmod.connect()
+        else:
+            conn = sqlite3.connect(db_path)
+            conn.row_factory = sqlite3.Row
     try:
         ensure_shelter_tables(conn)
         for shelter in SHELTERS:
@@ -2272,7 +2289,9 @@ def run_check(db_path=None, fetcher=None, download=True, log=True):
             if log:
                 _log(note)
     finally:
-        conn.close()
+        # A connection passed in by the caller stays open for them.
+        if own_conn:
+            conn.close()
     return summary
 
 

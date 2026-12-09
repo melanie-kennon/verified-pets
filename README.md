@@ -224,10 +224,57 @@ The database file `verifiedpets.db` is created automatically on the
 first run. To start over, stop the app, delete `verifiedpets.db`,
 and run it again.
 
+## The database (Turso)
+
+The live app keeps its pets, users and check history in a Turso
+database, so nothing resets when the site restarts or redeploys.
+Turso is SQLite-compatible, so all the SQL stayed the same — only
+the connection changed (see `db.py`).
+
+- Database: `verified-pets`, AWS US East (Virginia), free
+  plan, $0 a month.
+- Database URL:
+  `libsql://verified-pets-melanie-kennon.aws-us-east-1.turso.io`
+- The app talks to Turso with the official `libsql` Python client
+  (`pip install libsql`). When the two variables below are set,
+  the app uses Turso; when they are missing it falls back to the
+  local SQLite file, so local development works with nothing set.
+
+Set these two in the Render dashboard (Environment):
+
+- `TURSO_DATABASE_URL` — the URL above.
+- `TURSO_AUTH_TOKEN` — a database token, Read & Write, never
+  expiring. The token is secret: it is never in this repo, never
+  in `render.yaml` (that file only says `sync: false` for it, so
+  Render never overwrites the dashboard value), and never in chat.
+
+To create the tables and seed the real shelter pets in Turso from
+your own computer, with the two variables set in your shell:
+
+```bash
+python3 migrate_to_turso.py
+```
+
+The admin page says which database the live app is using
+("Turso (live database)" or "Local SQLite file"), so you can see
+at a glance that the switch worked.
+
+One thing the code is careful about: the database connection is
+only ever made inside a worker, on first use (see `get_db` in
+`app.py`), never at import time. The Turso client starts a Rust
+runtime when it is created, and a runtime made before gunicorn
+forks its workers deadlocks in the child — that took the sister
+site down for half an hour once, so the same mistake is not
+repeated here.
+
 ## Files
 
 - `app.py` — the whole website: listings, search, vet records,
   messages, safe payment, admin queue
+- `db.py` — the database connection: Turso when the two Turso
+  variables are set, otherwise the local SQLite file
+- `migrate_to_turso.py` — create the tables and seed the real
+  shelter pets in Turso (run once, with the variables set)
 - `templates/` — the pages
 - `static/images/` — the pet photos
 - `requirements.txt` — Flask and requests
@@ -235,6 +282,8 @@ and run it again.
 - `shelter_seed_data.jsonl` + `shelter_seed_users.json` — the real shelter pets, checked Dec 9, 2026
 - `build_shelter_seed.py` — rebuilds the seed data from saved pages
 - `test_app.py` — automatic tests (run with `python3 test_app.py`)
+- `test_turso_path.py` — end-to-end test of the Turso path, using a
+  throwaway local file (run with `python3 test_turso_path.py`)
 - `test_check_shelters.py` — tests for the shelter checker, using
   saved copies of the shelter pages in `tests/fixtures/` (no live
   sites are touched by the tests)

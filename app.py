@@ -29,9 +29,9 @@ money moves" and there are no card fields anywhere in this project.
 
 import json
 import os
-import sqlite3
 from functools import wraps
 
+import db as dbmod
 from flask import Flask, flash, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -45,10 +45,31 @@ DB_PATH = os.path.join(BASE_DIR, "verifiedpets.db")
 
 # ---------- database ----------
 
+_db_ready = False
+_initializing = False
+
+
 def get_db():
     if "db" not in g:
-        g.db = sqlite3.connect(DB_PATH)
-        g.db.row_factory = sqlite3.Row
+        # Turso when TURSO_DATABASE_URL and TURSO_AUTH_TOKEN are set,
+        # otherwise the local SQLite file. See db.py.
+        g.db = dbmod.connect(DB_PATH)
+        # First use in this process: make sure the tables exist and
+        # the real shelter pets are seeded. This runs here, inside
+        # the worker that will use the connection — never at import
+        # time. The Turso client spins up a Rust tokio runtime when
+        # it is created, and a runtime made before gunicorn forks
+        # its workers deadlocks in the child: the worker hangs and
+        # never answers a request.
+        global _db_ready
+        if not _db_ready and not _initializing:
+            _db_ready = True
+            try:
+                init_db()
+            except Exception as exc:  # noqa: BLE001 - keep serving
+                _db_ready = False
+                print("warning: could not set up the database: %s"
+                      % (exc,))
     return g.db
 
 
@@ -60,6 +81,21 @@ def close_db(exc=None):
 
 
 def init_db(seed_demo=False):
+    # The lazy first-use init in get_db() calls this too. Guard
+    # against re-entering it from inside itself: when init_db is
+    # already running (for example a test calling
+    # init_db(seed_demo=True) directly), get_db must not kick off a
+    # second, plain init first — that would seed the shelter pets
+    # before the demo pets and change their ids.
+    global _initializing
+    _initializing = True
+    try:
+        _init_db_inner(seed_demo)
+    finally:
+        _initializing = False
+
+
+def _init_db_inner(seed_demo=False):
     db = get_db()
     db.executescript(
         """
@@ -175,6 +211,17 @@ def init_db(seed_demo=False):
     if db.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0:
         seed_demo_data(db, seed_demo=seed_demo)
         db.commit()
+    elif seed_demo:
+        # The lazy first-use init in get_db() already seeded the
+        # users (with seed_demo=False), so the demo pets were
+        # skipped then. Add them now, for tests.
+        if db.execute(
+                "SELECT COUNT(*) FROM pets WHERE source = 'demo'"
+                ).fetchone()[0] == 0:
+            seller = {r["email"]: r["id"] for r in db.execute(
+                "SELECT id, email FROM users").fetchall()}
+            seed_demo_pets(db, seller)
+            db.commit()
     # Shelter pets are seeded on their own guard, so a worker killed
     # mid-seed does not leave the list half built forever: the next
     # boot sees zero shelter pets and finishes the job, instead of
@@ -235,6 +282,46 @@ def seed_demo_data(db, seed_demo=False):
     seller = {r["email"]: r["id"] for r in db.execute(
         "SELECT id, email FROM users").fetchall()}
 
+    if seed_demo:
+        seed_demo_pets(db, seller)
+    reviews = [
+        (seller["seller@verifiedpets.com"], "Kim R.", 5,
+         "Got our Golden puppy Buddy's brother last year. Sarah answered"
+         " every question and the vet papers were all there.", "Nov 2026"),
+        (seller["seller@verifiedpets.com"], "Marcus T.", 5,
+         "Easy and safe. The video call before paying made me feel good.",
+         "Oct 2026"),
+        (seller["seller@verifiedpets.com"], "Dana W.", 4,
+         "Healthy kitten, exactly as listed. Would buy from Sarah again.",
+         "Sep 2026"),
+        (seller["james@verifiedpets.com"], "Priya S.", 5,
+         "Waffles' sister is the best dog. James is honest and kind.",
+         "Nov 2026"),
+        (seller["james@verifiedpets.com"], "Leo B.", 5,
+         "Clear vet records and fast replies. Great seller.", "Aug 2026"),
+        (seller["maria@verifiedpets.com"], "Ana G.", 5,
+         "Our Husky is healthy and happy. Maria checked in after we got home.",
+         "Oct 2026"),
+        (seller["maria@verifiedpets.com"], "Chris D.", 4,
+         "Good seller, honest about the breed's energy level.", "Jul 2026"),
+        (seller["david@verifiedpets.com"], "Nina P.", 5,
+         "Biscuit's brother is perfect. Vet papers included.",
+         "Nov 2026"),
+        (seller["grace@verifiedpets.com"], "Sam K.", 5,
+         "Beautiful Siamese, litter trained, healthy. Grace is wonderful.",
+         "Oct 2026"),
+        (seller["grace@verifiedpets.com"], "Ruth M.", 5,
+         "Second kitten from Grace. Both healthy and sweet.", "Sep 2026"),
+    ]
+    for r in reviews:
+        db.execute(
+            "INSERT INTO reviews (seller_id, buyer_name, rating, comment,"
+            " created) VALUES (?, ?, ?, ?, ?)", r)
+
+
+def seed_demo_pets(db, seller):
+    # The live site lists real shelter pets only. These demo pets
+    # are seeded for testing only (seed_demo=True).
     pets = [
         # name, species, breed, age_m, age_label, size, gender, price, loc,
         # seller, photo, desc, verified, status, vet, clinic, date, vaccines,
@@ -303,10 +390,6 @@ def seed_demo_data(db, seed_demo=False):
          "No health certificate yet.",
          "Not yet - too young"),
     ]
-    if not seed_demo:
-        # The live site lists real shelter pets only. The demo pets
-        # below are seeded for testing only (seed_demo=True).
-        pets = []
     for p in pets:
         db.execute(
             "INSERT INTO pets (name, species, breed, age_months, age_label,"
@@ -320,39 +403,6 @@ def seed_demo_data(db, seed_demo=False):
              p[16], p[17], p[18], p[19],
              "available" if p[12] else "pending"),
         )
-    reviews = [
-        (seller["seller@verifiedpets.com"], "Kim R.", 5,
-         "Got our Golden puppy Buddy's brother last year. Sarah answered"
-         " every question and the vet papers were all there.", "Nov 2026"),
-        (seller["seller@verifiedpets.com"], "Marcus T.", 5,
-         "Easy and safe. The video call before paying made me feel good.",
-         "Oct 2026"),
-        (seller["seller@verifiedpets.com"], "Dana W.", 4,
-         "Healthy kitten, exactly as listed. Would buy from Sarah again.",
-         "Sep 2026"),
-        (seller["james@verifiedpets.com"], "Priya S.", 5,
-         "Waffles' sister is the best dog. James is honest and kind.",
-         "Nov 2026"),
-        (seller["james@verifiedpets.com"], "Leo B.", 5,
-         "Clear vet records and fast replies. Great seller.", "Aug 2026"),
-        (seller["maria@verifiedpets.com"], "Ana G.", 5,
-         "Our Husky is healthy and happy. Maria checked in after we got home.",
-         "Oct 2026"),
-        (seller["maria@verifiedpets.com"], "Chris D.", 4,
-         "Good seller, honest about the breed's energy level.", "Jul 2026"),
-        (seller["david@verifiedpets.com"], "Nina P.", 5,
-         "Biscuit's brother is perfect. Vet papers included.",
-         "Nov 2026"),
-        (seller["grace@verifiedpets.com"], "Sam K.", 5,
-         "Beautiful Siamese, litter trained, healthy. Grace is wonderful.",
-         "Oct 2026"),
-        (seller["grace@verifiedpets.com"], "Ruth M.", 5,
-         "Second kitten from Grace. Both healthy and sweet.", "Sep 2026"),
-    ]
-    for r in reviews:
-        db.execute(
-            "INSERT INTO reviews (seller_id, buyer_name, rating, comment,"
-            " created) VALUES (?, ?, ?, ?, ?)", r)
 
 def seed_shelters(db):
     # Real shelter pets, streamed from shelter_seed_data.jsonl (one
@@ -979,8 +1029,10 @@ def admin():
         "SELECT * FROM users ORDER BY id ASC").fetchall()
     checks = db.execute(
         "SELECT * FROM shelter_checks ORDER BY id DESC LIMIT 5").fetchall()
+    db_mode = ("Turso (live database)" if dbmod.using_turso()
+               else "Local SQLite file")
     return render_template("admin.html", pending=pending, reports=reports,
-                           users=users, checks=checks)
+                           users=users, checks=checks, db_mode=db_mode)
 
 
 @app.route("/admin/verify/<int:pet_id>/<decision>", methods=["POST"])
@@ -1015,7 +1067,9 @@ def admin_verify(pet_id, decision):
 @role_required("admin")
 def admin_check_shelters():
     import check_shelters
-    result = check_shelters.run_check(DB_PATH)
+    # No path: the checker uses the same database as the app —
+    # Turso when it is configured, otherwise the local file.
+    result = check_shelters.run_check(conn=get_db())
     flash("Shelter check done. %d new pet%s added, %d updated, %d marked"
           " adopted, %d waiting for a photo." % (result["added"],
                          "" if result["added"] == 1 else "s",
@@ -1029,11 +1083,13 @@ def admin_check_shelters():
     return redirect(url_for("admin"))
 
 
-# Also seed on import, so the app works when run under gunicorn on a host
-# (where the __main__ block below never runs).
-if not os.path.exists(DB_PATH):
-    with app.app_context():
-        init_db()
+# No database work happens at import time. The tables are created
+# on first use inside the worker (see get_db above). Creating the
+# Turso client at import would build its Rust tokio runtime in the
+# gunicorn master process, before it forks its workers — and the
+# forked runtime deadlocks, so no worker ever answers a request.
+# (That was the Dec 9 textbooks crash loop: workers booted, then
+# hung until the 120s timeout killed them.)
 
 
 if __name__ == "__main__":

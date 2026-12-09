@@ -4,6 +4,7 @@
 <h1>Admin - verification queue</h1>
 <p>Only approve a pet after the seller's ID is checked and the vet papers
 are real. Rejected pets never show up in search.</p>
+<p>Database: {{ db_mode }}</p>
 
 <h3>Pets waiting to be checked ({{ pending|length }})</h3>
 {% for p in pending %}
