@@ -5,12 +5,16 @@ so nobody loses money to scammers.
 
 **Two kinds of pets live here, kept clearly apart:**
 
-- **Real shelter pets** — real dogs and cats at Friends of Eden
-  Animal Shelter in Eden, NC and Rockingham County Animal Shelter in
-  Reidsville, NC. Their names, breeds, ages and adoption fees come
-  straight from the shelters' own Adopt-a-Pet pages, and the app
-  checks those pages every day to add new pets and mark adopted ones.
-  You cannot buy a shelter pet here — you call the shelter to adopt.
+- **Real shelter pets** — real dogs and cats at 8 real shelters
+  around Eden, NC: Friends of Eden in Eden, Rockingham County in
+  Reidsville, Guilford County in Greensboro, Burlington Animal
+  Services in Burlington, Forsyth Humane Society in Winston-Salem,
+  Person County in Roxboro, Davidson County in Lexington, and the
+  Animal Protection Society of Caswell County in Yanceyville. Their
+  names, breeds, ages and adoption fees come straight from the
+  shelters' own Adopt-a-Pet pages, and the app checks those pages
+  every day to add new pets and mark adopted ones. You cannot buy a
+  shelter pet here — you call the shelter to adopt.
 - **Demo pets** — made-up example pets with made-up sellers, so you
   can see how the safe payment, messages and favorites work. They are
   labeled DEMO, and the money is pretend: every payment step says
@@ -68,8 +72,9 @@ where your money is held safe until the pet is home with you, healthy.
 
 ## The real shelter pets
 
-Checked live on Dec 8, 2026 on the shelters' own Adopt-a-Pet pages.
+Checked live on Dec 9, 2026 on the shelters' own Adopt-a-Pet pages.
 A pet is only listed here if the shelter's page lists it right now.
+488 real shelter pets from 8 shelters are listed here now.
 
 **Friends of Eden Animal Shelter** — 426 Palmer Ct, Eden, NC 27288,
 (336) 912-1178. Adoption fee **$125** for dogs and cats, and that
@@ -83,13 +88,53 @@ Reidsville, NC 27320, (336) 394-0075. Adult dogs **$75**, puppies
 rabies shot and deworming. 58 dogs and cats are listed here now,
 including Dayzee, Almond, Saber, Justice, Charlie, Rocky and Storm.
 
+**Guilford County Animal Services** — 980 Guilford College Rd.,
+Greensboro, NC 27409, (336) 641-3400 ext.3930. Dogs and cats **$75**,
+puppies and kittens **$75**, senior dogs **$25**, senior cats **$10**.
+That covers age-appropriate vaccines, rabies, microchip, spay/neuter,
+full body checkup and flea and tick treatment. 118 dogs and cats are
+listed here now, including Destini, Ash and Fate.
+
+**Burlington Animal Services** — 221 Stone Quarry Rd, Burlington,
+NC 27217, (336) 578-0343. Dogs **$90**, cats **$50**. That covers
+spay/neuter, vaccines, deworming, flea treatment and a heartworm test
+for dogs 6 months or older. Fees are sometimes waived in adoption
+specials — call to confirm. 175 dogs and cats are listed here now,
+including TRUFFLE, SPARKLES and OBI.
+
+**Forsyth Humane Society** — 4881 Country Club Road, Winston Salem,
+NC 27104, (336) 721-1303. Adult dogs **$225**, puppies **$250**,
+senior dogs **$75**; adult cats **$125**, kittens **$150**, senior
+cats **$50**. That covers spay/neuter, microchip, age-appropriate
+care and a free wellness visit. 26 dogs and cats are listed here
+now, including Tommy Boy, Cody and Maggie Mae.
+
+**Person County Animal Services** — 2103 Chub Lake Road, Roxboro,
+NC 27574, (336) 597-1741. Adoption fee **$120** for dogs and cats.
+That covers spay/neuter, age-appropriate vaccinations, heartworm
+testing for dogs, deworming, flea/tick preventative and microchip.
+28 dogs and cats are listed here now, including Vera, Sally and
+Marie.
+
+**Davidson County Animal Shelter** — 490 Glendale Road, Lexington,
+NC 27292, (336) 357-0805. Dogs **$95**, cats **$75**. That covers
+spay/neuter, age-appropriate vaccines and microchip. 31 dogs and
+cats are listed here now, including Cilantro, Bravo and Link.
+
+**Animal Protection Society of Caswell County** — 836 County Home
+Road, Yanceyville, NC 27379, (336) 694-4921. Dogs **$50**, puppies
+**$75**, cats **$30**, kittens **$50**. That covers rabies vaccine,
+spaying or neutering, 1st round of annual shots and initial
+deworming. 46 dogs and cats are listed here now, including Hendrixx,
+Ginger and Addie.
+
 Photos are the pets' own listing photos from Adopt-a-Pet. Pets with
 no photo yet show a "Photo coming soon" box instead — never another
 pet's photo.
 
 ## The daily shelter check
 
-`check_shelters.py` looks at both shelters' Adopt-a-Pet pages and
+`check_shelters.py` looks at all 8 shelters' Adopt-a-Pet pages and
 updates the app:
 
 - a pet that just showed up gets added as a real shelter listing
@@ -174,7 +219,7 @@ and run it again.
 - `static/images/` — the pet photos
 - `requirements.txt` — Flask and requests
 - `check_shelters.py` — the daily shelter check (see above)
-- `shelter_seed_data.py` — the real shelter pets, checked Dec 8, 2026
+- `shelter_seed_data.py` — the real shelter pets, checked Dec 9, 2026
 - `build_shelter_seed.py` — rebuilds the seed data from saved pages
 - `test_app.py` — automatic tests (run with `python3 test_app.py`)
 - `test_check_shelters.py` — tests for the shelter checker, using

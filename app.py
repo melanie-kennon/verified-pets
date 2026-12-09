@@ -330,10 +330,10 @@ def seed(db):
             "INSERT INTO reviews (seller_id, buyer_name, rating, comment,"
             " created) VALUES (?, ?, ?, ?, ?)", r)
 
-    # Real shelter pets. The two shelter accounts stand in for the
+    # Real shelter pets. The shelter accounts stand in for the
     # real shelters, and every pet comes from shelter_seed_data.py -
     # facts checked live on the shelters' own Adopt-a-Pet pages on
-    # Dec 8, 2026. Nothing here is made up. The daily checker
+    # Dec 9, 2026. Nothing here is made up. The daily checker
     # (check_shelters.py) keeps this list fresh after seeding.
     import datetime as _dt
     today = _dt.date.today().isoformat()

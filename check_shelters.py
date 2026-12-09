@@ -1,6 +1,6 @@
 """Daily shelter check for Verified Pets.
 
-Every day this script looks at the two real shelters' pages on
+Every day this script looks at the real shelters' pages on
 Adopt-a-Pet, pulls the pets they have listed right now, and updates
 the app's database:
 
@@ -49,7 +49,13 @@ SHELTERS = [
         "fee_note": "Adoption fee $125 for dogs and cats. Includes health"
                     " check, vaccines, heartworm check, fecal, deworming"
                     " and spay/neuter.",
-        "fee_rule": "flat125",
+        "fees": {"dog_puppy": 125, "dog_adult": 125, "dog_senior": 125,
+                 "cat_kitten": 125, "cat_adult": 125, "cat_senior": 125},
+        "vaccines_dog": ("Health check, vaccines, heartworm check,"
+                         " fecal, deworming and spay/neuter"),
+        "vaccines_cat": ("Health check, vaccines, FVRCP, Feline"
+                         " Leukemia test, fecal, deworming, heartworm"
+                         " check and spay/neuter"),
         "location": "Eden, NC",
     },
     {
@@ -62,20 +68,166 @@ SHELTERS = [
                     "north-carolina",
         "fee_note": "Adult dogs $75, puppies $110, all cats $15. Includes"
                     " spay/neuter, microchip, rabies shot and deworming.",
-        "fee_rule": "rockingham",
+        "fees": {"dog_puppy": 110, "dog_adult": 75, "dog_senior": 75,
+                 "cat_kitten": 15, "cat_adult": 15, "cat_senior": 15},
+        "vaccines_dog": ("Spay/neuter, microchip, rabies, DA2PPV,"
+                         " Bordetella, deworming, heartworm test if"
+                         " over 6 months"),
+        "vaccines_cat": ("Spay/neuter, microchip, rabies, FVRCP,"
+                         " deworming, FELV/FIV tests"),
         "location": "Reidsville, NC",
+    },
+    {
+        "key": "guilford",
+        "name": "Guilford County Animal Services",
+        "phone": "(336) 641-3400 ext.3930",
+        "address": "980 Guilford College Rd., Greensboro, NC 27409",
+        "page_url": "https://www.adoptapet.com/shelter/92807-"
+                    "guilford-county-animal-services-greensboro-"
+                    "north-carolina",
+        "fee_note": "Dogs and cats $75, puppies and kittens $75,"
+                    " senior dogs $25, senior cats $10. Includes"
+                    " age-appropriate vaccines, rabies, microchip,"
+                    " spay/neuter, full body checkup and flea and"
+                    " tick treatment.",
+        "fees": {"dog_puppy": 75, "dog_adult": 75, "dog_senior": 25,
+                 "cat_kitten": 75, "cat_adult": 75, "cat_senior": 10},
+        "vaccines_dog": ("Age-appropriate vaccines, rabies vaccine,"
+                         " microchip, spay/neuter, full body checkup"
+                         " and flea and tick treatment"),
+        "vaccines_cat": ("Age-appropriate vaccines, rabies vaccine,"
+                         " microchip, spay/neuter, full body checkup"
+                         " and flea and tick treatment"),
+        "location": "Greensboro, NC",
+    },
+    {
+        "key": "burlington",
+        "name": "Burlington Animal Services",
+        "phone": "(336) 578-0343",
+        "address": "221 Stone Quarry Rd, Burlington, NC 27217",
+        "page_url": "https://www.adoptapet.com/shelter/87603-"
+                    "burlington-animal-services-burlington-"
+                    "north-carolina",
+        "fee_note": "Dogs $90, cats $50. Includes spay/neuter,"
+                    " vaccines, deworming, flea treatment and a"
+                    " heartworm test for dogs 6 months or older."
+                    " Fees are sometimes waived in adoption specials"
+                    " - call to confirm.",
+        "fees": {"dog_puppy": 90, "dog_adult": 90, "dog_senior": 90,
+                 "cat_kitten": 50, "cat_adult": 50, "cat_senior": 50},
+        "vaccines_dog": ("Spay/neuter, DA2PPV, Bordetella and 1-year"
+                         " rabies vaccines, Pyrantel dewormer,"
+                         " Frontline treatment, heartworm test if"
+                         " 6 months or older"),
+        "vaccines_cat": ("Spay/neuter, age-appropriate vaccines,"
+                         " FELV/FIV test, deworming and flea"
+                         " treatment"),
+        "location": "Burlington, NC",
+    },
+    {
+        "key": "forsyth",
+        "name": "Forsyth Humane Society",
+        "phone": "(336) 721-1303",
+        "address": "4881 Country Club Road, Winston Salem, NC 27104",
+        "page_url": "https://www.adoptapet.com/shelter/128360-"
+                    "forsyth-humane-society-winston-salem-"
+                    "north-carolina",
+        "fee_note": "Adult dogs $225, puppies $250, senior dogs $75;"
+                    " adult cats $125, kittens $150, senior cats $50."
+                    " Includes spay/neuter, microchip,"
+                    " age-appropriate care and a free wellness visit.",
+        "fees": {"dog_puppy": 250, "dog_adult": 225, "dog_senior": 75,
+                 "cat_kitten": 150, "cat_adult": 125, "cat_senior": 50},
+        "vaccines_dog": ("Spay/neuter, microchip, age-appropriate"
+                         " care and a free wellness visit"),
+        "vaccines_cat": ("Spay/neuter, microchip, age-appropriate"
+                         " care and a free wellness visit"),
+        "location": "Winston-Salem, NC",
+    },
+    {
+        "key": "person",
+        "name": "Person County Animal Services",
+        "phone": "(336) 597-1741",
+        "address": "2103 Chub Lake Road, Roxboro, NC 27574",
+        "page_url": "https://www.adoptapet.com/shelter/191206-"
+                    "person-county-animal-services-roxboro-"
+                    "north-carolina",
+        "fee_note": "Adoption fee $120 for dogs and cats. Includes"
+                    " spay/neuter, age-appropriate vaccinations,"
+                    " heartworm testing for dogs, deworming, flea/tick"
+                    " preventative and microchip.",
+        "fees": {"dog_puppy": 120, "dog_adult": 120, "dog_senior": 120,
+                 "cat_kitten": 120, "cat_adult": 120, "cat_senior": 120},
+        "vaccines_dog": ("Spay/neuter, age-appropriate vaccinations,"
+                         " heartworm testing, deworming, flea/tick"
+                         " preventative and microchip"),
+        "vaccines_cat": ("Spay/neuter, age-appropriate vaccinations,"
+                         " deworming, flea/tick preventative and"
+                         " microchip"),
+        "location": "Roxboro, NC",
+    },
+    {
+        "key": "davidson",
+        "name": "Davidson County Animal Shelter",
+        "phone": "(336) 357-0805",
+        "address": "490 Glendale Road, Lexington, NC 27292",
+        "page_url": "https://www.adoptapet.com/shelter/91287-"
+                    "davidson-county-animal-shelter-lexington-"
+                    "north-carolina",
+        "fee_note": "Dogs $95, cats $75. Includes spay/neuter,"
+                    " age-appropriate vaccines and microchip.",
+        "fees": {"dog_puppy": 95, "dog_adult": 95, "dog_senior": 95,
+                 "cat_kitten": 75, "cat_adult": 75, "cat_senior": 75},
+        "vaccines_dog": ("Spay/neuter, age-appropriate vaccines and"
+                         " microchip"),
+        "vaccines_cat": ("Spay/neuter, age-appropriate vaccines and"
+                         " microchip"),
+        "location": "Lexington, NC",
+    },
+    {
+        "key": "caswell",
+        "name": "Animal Protection Society of Caswell County",
+        "phone": "(336) 694-4921",
+        "address": "836 County Home Road, Yanceyville, NC 27379",
+        "page_url": "https://www.adoptapet.com/shelter/74434-"
+                    "animal-protection-society-of-caswell-county-"
+                    "yanceyville-north-carolina",
+        "fee_note": "Dogs $50, puppies $75, cats $30, kittens $50."
+                    " Includes rabies vaccine, spaying or neutering,"
+                    " 1st round of annual shots and initial"
+                    " deworming.",
+        "fees": {"dog_puppy": 75, "dog_adult": 50, "dog_senior": 50,
+                 "cat_kitten": 50, "cat_adult": 30, "cat_senior": 30},
+        "vaccines_dog": ("Rabies vaccine, spaying or neutering, 1st"
+                         " round of annual shots and initial"
+                         " deworming"),
+        "vaccines_cat": ("Rabies vaccine, spaying or neutering, 1st"
+                         " round of annual shots and initial"
+                         " deworming"),
+        "location": "Yanceyville, NC",
     },
 ]
 
-# The adoption fee for a pet. Friends of Eden charges $125 for every
-# pet. Rockingham charges $15 for cats, $110 for puppies under a year,
-# and $75 for adult dogs.
+# Puppies and kittens are under 12 months old. Seniors are 6 years
+# (72 months) and older, matching the shelters that state a senior
+# age. A shelter with no senior price of its own falls back to the
+# adult price.
+SENIOR_MONTHS = 72
+
+# The adoption fee for a pet, from the shelter's own fee list.
 def fee_for(shelter, species, age_months):
-    if shelter["fee_rule"] == "flat125":
-        return 125
+    fees = shelter["fees"]
     if species == "Cat":
-        return 15
-    return 110 if age_months < 12 else 75
+        if age_months is not None and age_months < 12:
+            return fees["cat_kitten"]
+        if age_months is not None and age_months >= SENIOR_MONTHS:
+            return fees.get("cat_senior", fees["cat_adult"])
+        return fees["cat_adult"]
+    if age_months is not None and age_months < 12:
+        return fees["dog_puppy"]
+    if age_months is not None and age_months >= SENIOR_MONTHS:
+        return fees.get("dog_senior", fees["dog_adult"])
+    return fees["dog_adult"]
 
 
 def age_to_months(label):
@@ -193,7 +345,7 @@ def fetch_shelter_pets(shelter, fetcher):
     """Get every page of one shelter's listing. Returns (pets, error).
     pets is a list with no repeats. error is None when it worked."""
     found = {}
-    for page in range(1, 11):
+    for page in range(1, 26):
         url = shelter["page_url"]
         if page > 1:
             url = url + "?page=%d" % page
@@ -302,22 +454,10 @@ def shelter_pet_row(shelter, pet):
     Only facts from the shelter's own page are used - nothing is
     made up."""
     fee = fee_for(shelter, pet["species"], pet["age_months"])
-    if shelter["key"] == "eden":
-        if pet["species"] == "Cat":
-            vaccines = ("Health check, vaccines, FVRCP, Feline Leukemia"
-                        " test, fecal, deworming, heartworm check and"
-                        " spay/neuter")
-        else:
-            vaccines = ("Health check, vaccines, heartworm check, fecal,"
-                        " deworming and spay/neuter")
+    if pet["species"] == "Cat":
+        vaccines = shelter["vaccines_cat"]
     else:
-        if pet["species"] == "Cat":
-            vaccines = ("Spay/neuter, microchip, rabies, FVRCP,"
-                        " deworming, FELV/FIV tests")
-        else:
-            vaccines = ("Spay/neuter, microchip, rabies, DA2PPV,"
-                        " Bordetella, deworming, heartworm test if over"
-                        " 6 months")
+        vaccines = shelter["vaccines_dog"]
     return {
         "name": pet["name"],
         "species": pet["species"],
@@ -362,7 +502,7 @@ def _log(line):
 
 
 def run_check(db_path=None, fetcher=None, download=True, log=True):
-    """Check both shelters and update the database. Returns a short
+    """Check all the shelters and update the database. Returns a short
     summary dict. Never raises for a bad page - a failed shelter is
     logged and skipped, and the app keeps working."""
     db_path = db_path or DB_PATH

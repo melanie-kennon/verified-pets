@@ -2,7 +2,7 @@
 
 Run with: python3 test_check_shelters.py
 
-These tests use saved copies of the two shelters' Adopt-a-Pet pages
+These tests use saved copies of the shelters' Adopt-a-Pet pages
 in tests/fixtures/, so they never touch the live sites.
 """
 
@@ -96,6 +96,39 @@ check("eden dog fee is 125", cs.fee_for(eden, "Dog", 24) == 125)
 check("rockingham cat fee is 15", cs.fee_for(rock, "Cat", 36) == 15)
 check("rockingham puppy fee is 110", cs.fee_for(rock, "Dog", 9) == 110)
 check("rockingham adult dog fee is 75", cs.fee_for(rock, "Dog", 24) == 75)
+guilford = [s for s in cs.SHELTERS if s["key"] == "guilford"][0]
+check("guilford dog fee is 75", cs.fee_for(guilford, "Dog", 24) == 75)
+check("guilford senior dog fee is 25",
+      cs.fee_for(guilford, "Dog", 84) == 25)
+check("guilford senior cat fee is 10",
+      cs.fee_for(guilford, "Cat", 96) == 10)
+burl = [s for s in cs.SHELTERS if s["key"] == "burlington"][0]
+check("burlington dog fee is 90", cs.fee_for(burl, "Dog", 24) == 90)
+check("burlington cat fee is 50", cs.fee_for(burl, "Cat", 24) == 50)
+forsyth = [s for s in cs.SHELTERS if s["key"] == "forsyth"][0]
+check("forsyth puppy fee is 250", cs.fee_for(forsyth, "Dog", 9) == 250)
+check("forsyth adult dog fee is 225",
+      cs.fee_for(forsyth, "Dog", 24) == 225)
+check("forsyth senior dog fee is 75",
+      cs.fee_for(forsyth, "Dog", 84) == 75)
+check("forsyth kitten fee is 150", cs.fee_for(forsyth, "Cat", 5) == 150)
+check("forsyth adult cat fee is 125",
+      cs.fee_for(forsyth, "Cat", 24) == 125)
+check("forsyth senior cat fee is 50",
+      cs.fee_for(forsyth, "Cat", 84) == 50)
+person = [s for s in cs.SHELTERS if s["key"] == "person"][0]
+check("person dog fee is 120", cs.fee_for(person, "Dog", 24) == 120)
+check("person cat fee is 120", cs.fee_for(person, "Cat", 24) == 120)
+davidson = [s for s in cs.SHELTERS if s["key"] == "davidson"][0]
+check("davidson dog fee is 95", cs.fee_for(davidson, "Dog", 24) == 95)
+check("davidson cat fee is 75", cs.fee_for(davidson, "Cat", 24) == 75)
+caswell = [s for s in cs.SHELTERS if s["key"] == "caswell"][0]
+check("caswell adult dog fee is 50",
+      cs.fee_for(caswell, "Dog", 24) == 50)
+check("caswell puppy fee is 75", cs.fee_for(caswell, "Dog", 9) == 75)
+check("caswell adult cat fee is 30",
+      cs.fee_for(caswell, "Cat", 24) == 30)
+check("caswell kitten fee is 50", cs.fee_for(caswell, "Cat", 5) == 50)
 
 # 7. The daily check: add, two-miss rule, and failed pages
 DB = os.path.join(HERE, "test_shelters.db")
@@ -214,7 +247,8 @@ before = cs.run_check(DB, fetcher=failing_fetcher, download=False,
                       log=False)
 check("failed check adds nothing", before["added"] == 0)
 check("failed check adopts nothing", before["adopted"] == [])
-check("both shelters reported failed", len(before["failed"]) == 2)
+check("all shelters reported failed",
+      len(before["failed"]) == len(cs.SHELTERS))
 
 # 8. A brand-new pet on a page gets added with the right fee
 FAKE_PAGE = (

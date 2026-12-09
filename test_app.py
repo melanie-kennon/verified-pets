@@ -42,7 +42,7 @@ check("home shows Luna", b"Luna" in r.data)
 check("home shows verified badge", b"Verified Pet" in r.data)
 check("home shows real shelter pets", b"Verified Shelter" in r.data)
 check("home shows Lola the shelter cat", b"Lola" in r.data)
-check("home shows 64 real shelter pets", b"64 real shelter pets" in r.data)
+check("home shows 488 real shelter pets", b"488 real shelter pets" in r.data)
 check("home shows 6 demo pets", b"6 demo pets" in r.data)
 check("home does NOT show pending demo Rocky",
       b"French Bulldog" not in r.data)
@@ -159,6 +159,8 @@ check("admin approves Rocky", b"now verified and listed" in r.data)
 r = client.get("/")
 check("approved Rocky now shows in search", b"Rocky" in r.data)
 # add a second pending pet to test reject
+# (named Midnight so it cannot match a real shelter pet - Forsyth
+# has a real dog called Shadow)
 with appmod.app.app_context():
     db = appmod.get_db()
     cur = db.execute(
@@ -166,7 +168,7 @@ with appmod.app.app_context():
         " size, gender, price, location, seller_id, photo, description,"
         " verified, verification_status, vet_name, vet_clinic, vet_date,"
         " vaccines, health_note, spayed_neutered, status)"
-        " VALUES ('Shadow', 'Dog', 'Labrador', 4, '4 months', 'Large',"
+        " VALUES ('Midnight', 'Dog', 'Labrador', 4, '4 months', 'Large',"
         " 'Male', 500, 'Eden, NC', 7, 'lab.jpg', 'Test pet.', 0,"
         " 'pending', 'None', 'None', 'None', 'None', 'None', 'No',"
         " 'pending')")
@@ -174,9 +176,9 @@ with appmod.app.app_context():
     db.commit()
 r = client.post("/admin/verify/%d/reject" % shadow_id,
                 follow_redirects=True)
-check("admin rejects Shadow", b"was rejected" in r.data)
+check("admin rejects Midnight", b"was rejected" in r.data)
 r = client.get("/")
-check("rejected Shadow never shows", b"Shadow" not in r.data)
+check("rejected Midnight never shows", b"Midnight" not in r.data)
 
 # 14. Buyers and sellers cannot open admin pages
 client.get("/logout")
@@ -188,7 +190,7 @@ check("buyer blocked from admin", b"cannot open that page" in r.data)
 client.get("/logout")
 login("seller@verifiedpets.com", "seller123")
 r = client.post("/list-pet", data={
-    "name": "Coco", "species": "Dog", "breed": "Poodle",
+    "name": "Pippa", "species": "Dog", "breed": "Poodle",
     "age_months": "5", "age_label": "5 months", "size": "Small",
     "gender": "Female", "price": "700", "location": "Eden, NC",
     "description": "Sweet poodle.", "vet_name": "Dr. Emily Carter",
@@ -196,7 +198,7 @@ r = client.post("/list-pet", data={
     "vaccines": "DHPP"}, follow_redirects=True)
 check("list a pet sends for checking", b"sent for checking" in r.data)
 r = client.get("/")
-check("new listing not in search until approved", b"Coco" not in r.data)
+check("new listing not in search until approved", b"Pippa" not in r.data)
 
 # 16. Real shelter pets: own section, shelter page, no buying
 with appmod.app.app_context():
@@ -208,7 +210,7 @@ with appmod.app.app_context():
         " AND external_id = '43604898'").fetchone()["id"]
     n_shelter = appmod.get_db().execute(
         "SELECT COUNT(*) FROM pets WHERE source = 'shelter'").fetchone()[0]
-check("64 shelter pets seeded", n_shelter == 64)
+check("488 shelter pets seeded", n_shelter == 488)
 r = client.get("/pet/%d" % lola_id)
 check("shelter pet page loads", r.status_code == 200)
 check("shelter page shows Verified Shelter badge",
@@ -244,15 +246,27 @@ def _read_fixture(name):
 
 
 def _test_fetcher(url):
-    if "88667" in url:
-        return _read_fixture("foe-shelter-page.html")
-    if "74733" in url:
-        import re as _re
-        m = _re.search(r"page=(\d+)", url)
-        page = int(m.group(1)) if m else 1
-        if page > 7:
-            return None
-        return _read_fixture("rockingham-page%d.html" % page)
+    import re as _re
+    # Adopt-a-Pet shelter id -> (fixture name pattern, last page saved)
+    pages = {
+        "88667": ("foe-shelter-page.html", 1),
+        "74733": ("rockingham-page%d.html", 7),
+        "92807": ("guilford-page%d.html", 14),
+        "87603": ("burlington-page%d.html", 20),
+        "128360": ("forsyth-page%d.html", 3),
+        "191206": ("person-page%d.html", 4),
+        "91287": ("davidson-page%d.html", 4),
+        "74434": ("caswell-page%d.html", 6),
+    }
+    for shelter_id, (pattern, last_page) in pages.items():
+        if shelter_id in url:
+            m = _re.search(r"page=(\d+)", url)
+            page = int(m.group(1)) if m else 1
+            if page > last_page:
+                return None
+            if "%d" in pattern:
+                return _read_fixture(pattern % page)
+            return _read_fixture(pattern)
     return None
 
 
