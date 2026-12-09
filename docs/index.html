@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verified Pets — Real pets, checked sellers, no scams</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #222; background: #f6f9f4; line-height: 1.6; }
+  .hero { background: #1b5e20; color: #fff; padding: 48px 20px 40px; text-align: center; }
+  .hero h1 { margin: 0 0 8px; font-size: 40px; }
+  .hero p { margin: 0 auto; max-width: 560px; font-size: 18px; }
+  .hero img { width: 100%; max-width: 640px; height: auto; border-radius: 12px; margin-top: 28px; display: block; margin-left: auto; margin-right: auto; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px; }
+  h2 { color: #1b5e20; margin-top: 40px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0; }
+  .btn { display: inline-block; padding: 14px 24px; border-radius: 8px; font-size: 17px; font-weight: bold; text-decoration: none; }
+  .btn-green { background: #1b5e20; color: #fff; }
+  .btn-outline { background: #fff; color: #1b5e20; border: 2px solid #1b5e20; }
+  .card { background: #fff; border-radius: 10px; padding: 20px; margin: 16px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .card h3 { margin-top: 0; color: #1b5e20; }
+  .badge { display: inline-block; background: #1b5e20; color: #fff; font-weight: bold; padding: 2px 10px; border-radius: 20px; font-size: 13px; }
+  ol.steps li { margin-bottom: 10px; }
+  footer { text-align: center; color: #666; font-size: 14px; padding: 24px 20px 40px; }
+  footer a { color: #1b5e20; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>&#10003; Verified Pets</h1>
+  <p>Real pets from checked sellers. No fake listings, no stolen photos, and nobody takes your money and vanishes.</p>
+  <img src="https://raw.githubusercontent.com/melanie-kennon/verified-pets/main/static/images/golden-retriever.webp" alt="A golden retriever puppy">
+</div>
+
+<div class="wrap">
+  <div class="buttons">
+    <a class="btn btn-green" href="https://github.com/melanie-kennon/verified-pets">See the code on GitHub</a>
+    <a class="btn btn-outline" href="https://github.com/melanie-kennon/verified-pets">Live app coming soon</a>
+  </div>
+
+  <h2>What it is</h2>
+  <p>Verified Pets is a pet marketplace where every pet and every seller is checked first. It was hard to find real, honest dog listings online. Too many fake posts, stolen photos, and sellers who take your money and vanish. This app fixes that.</p>
+
+  <h2>Real shelter pets, checked every day</h2>
+  <p>Right now the app lists <strong>64 real shelter pets</strong> with their real names, breeds, ages, and adoption fees:</p>
+  <div class="card">
+    <h3><span class="badge">Verified Shelter</span> Friends of Eden Animal Shelter — Eden, NC</h3>
+    <p>6 pets, including Lola, Charlotte, Dottie, Cherry, Walter, and Winston. Adoption fee $125 for dogs and cats, and that covers the health check, vaccines, and spay/neuter.</p>
+  </div>
+  <div class="card">
+    <h3><span class="badge">Verified Shelter</span> Rockingham County Animal Shelter — Reidsville, NC</h3>
+    <p>58 dogs and cats, including Dayzee, Almond, Saber, Justice, Charlie, Rocky, and Storm. Adult dogs $75, puppies $110, all cats $15.</p>
+  </div>
+  <p>The app checks both shelters' own pages every day. New pets get added, and pets that found a home get marked adopted. You cannot buy a shelter pet here — you call the shelter to adopt.</p>
+
+  <h2>How verification works</h2>
+  <ol class="steps">
+    <li><strong>Seller shows ID.</strong> Every seller shows a photo ID and proves their phone number before they can list anything. No ID, no listing.</li>
+    <li><strong>A vet checks the pet.</strong> A real vet looks at the pet, gives the vaccines it needs, and signs a health form. The vet's name and check date are shown right on the pet's page.</li>
+    <li><strong>Live video call with the pet.</strong> Before you pay, you can ask for a live video call so you can see the pet moving around in real time.</li>
+    <li><strong>Money is held safe.</strong> When you buy, your money goes into holding first. It only moves to the seller after you say the pet arrived healthy.</li>
+    <li><strong>Reviews after every sale.</strong> Sellers with bad reviews lose their verified badge.</li>
+  </ol>
+
+  <h2>What is inside</h2>
+  <ul>
+    <li>Search that only shows verified pets, with filters for species, breed, size, town, and price</li>
+    <li>Pet pages with a photo, the vet record, and the seller's checks and reviews</li>
+    <li>Favorites, and messages between buyers and sellers</li>
+    <li>Safe payment steps, with a report-a-scam button on every listing</li>
+    <li>Safety tips, like never paying by gift card and never wiring money</li>
+  </ul>
+
+  <p>The demo pets in the app are made-up example pets, so you can see how it all works. They are labeled DEMO, and the money is pretend.</p>
+</div>
+
+<footer>
+  Built by Melanie Kennon<br>
+  Made with Flask, Python, and SQLite.<br>
+  My other app: <a href="https://melanie-kennon.github.io/eden-reviews/">Eden Reviews</a>
+</footer>
+</body>
+</html>

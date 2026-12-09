@@ -948,6 +948,13 @@ def admin_check_shelters():
     return redirect(url_for("admin"))
 
 
+# Also seed on import, so the app works when run under gunicorn on a host
+# (where the __main__ block below never runs).
+if not os.path.exists(DB_PATH):
+    with app.app_context():
+        init_db()
+
+
 if __name__ == "__main__":
     with app.app_context():
         init_db()
