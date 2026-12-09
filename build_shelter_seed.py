@@ -3,8 +3,12 @@
 Reads the saved copies of the shelters' Adopt-a-Pet pages in
 tests/fixtures/, pulls the pets they list, and writes
 shelter_seed_data.py with one entry per real pet. It also downloads
-each pet's own listing photo into static/images/ (pets with no photo
-keep the "photo coming soon" placeholder).
+each pet's own listing photo into static/images/. Only pets with a
+real photo are listed: a pet with no photo, or one whose photo could
+not be downloaded, is left out of the seed and tracked by the daily
+checker instead, so it appears automatically if a photo shows up
+later. A pet listed at two shelters is seeded once, under the first
+shelter that lists it.
 
 Only facts from the shelter pages are used. Run it again any time
 the seed data needs to be rebuilt from fresh page copies:
@@ -23,18 +27,18 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(BASE_DIR, "tests", "fixtures")
 
 # Saved page copies per shelter, in the order they are listed on
-# Adopt-a-Pet. Friends of Eden fits on one page; the others span
-# several pages. Add a new shelter here and in check_shelters.py.
-FIXTURE_PAGES = {
-    "eden": ["foe-shelter-page.html"],
-    "rockingham": ["rockingham-page%d.html" % p for p in range(1, 8)],
-    "guilford": ["guilford-page%d.html" % p for p in range(1, 15)],
-    "burlington": ["burlington-page%d.html" % p for p in range(1, 21)],
-    "forsyth": ["forsyth-page%d.html" % p for p in range(1, 4)],
-    "person": ["person-page%d.html" % p for p in range(1, 5)],
-    "davidson": ["davidson-page%d.html" % p for p in range(1, 5)],
-    "caswell": ["caswell-page%d.html" % p for p in range(1, 7)],
-}
+# Adopt-a-Pet. Found by looking in tests/fixtures/ for
+# <key>-page<N>.html, so a new shelter only needs its fixtures saved
+# and an entry in check_shelters.py. Friends of Eden fits on one
+# page, saved under its own name.
+def _fixture_pages(key):
+    if key == "eden":
+        return ["foe-shelter-page.html"]
+    import glob
+    files = sorted(
+        glob.glob(os.path.join(FIXTURES, "%s-page*.html" % key)),
+        key=lambda p: int(p.rsplit("-page", 1)[1].split(".")[0]))
+    return [os.path.basename(p) for p in files]
 
 # One database user row per real shelter, so its pets have a seller.
 SHELTER_USERS = [
@@ -62,7 +66,7 @@ def main():
     seen = set()
     pets = []
     for shelter in check_shelters.SHELTERS:
-        for name in FIXTURE_PAGES[shelter["key"]]:
+        for name in _fixture_pages(shelter["key"]):
             html = load_fixture(name)
             for pet in check_shelters.parse_available_pets(html):
                 if pet["external_id"] in seen:
@@ -71,21 +75,32 @@ def main():
                 pets.append((shelter["key"], pet))
     rows = []
     with_photos = 0
+    held = 0
     for key, pet in pets:
         shelter = shelter_by_key[key]
         row = check_shelters.shelter_pet_row(shelter, pet)
         row["shelter_key"] = key
-        if pet["photo_url"]:
-            dest = os.path.join(check_shelters.IMAGES_DIR,
-                                "shelter-%s.jpg" % pet["external_id"])
-            # A photo already saved for this pet is kept, so a
-            # rebuild does not download every photo again.
-            if os.path.exists(dest) and os.path.getsize(dest) > 1000:
-                row["photo"] = "shelter-%s.jpg" % pet["external_id"]
-                with_photos += 1
-            elif check_shelters.download_photo(pet["photo_url"], dest):
-                row["photo"] = "shelter-%s.jpg" % pet["external_id"]
-                with_photos += 1
+        if not pet["photo_url"]:
+            # Only pets with a real photo are listed. The daily
+            # checker still tracks this pet and lists it if a
+            # photo shows up later.
+            held += 1
+            continue
+        dest = os.path.join(check_shelters.IMAGES_DIR,
+                            "shelter-%s.jpg" % pet["external_id"])
+        # A photo already saved for this pet is kept, so a
+        # rebuild does not download every photo again.
+        if os.path.exists(dest) and os.path.getsize(dest) > 1000:
+            row["photo"] = "shelter-%s.jpg" % pet["external_id"]
+            with_photos += 1
+        elif check_shelters.download_photo(pet["photo_url"], dest):
+            row["photo"] = "shelter-%s.jpg" % pet["external_id"]
+            with_photos += 1
+        else:
+            # The photo could not be downloaded, so this pet is
+            # left out of the seed; the checker will try again.
+            held += 1
+            continue
         rows.append(row)
     rows.sort(key=lambda r: (r["shelter_key"], r["name"]))
     out = os.path.join(BASE_DIR, "shelter_seed_data.py")
@@ -96,12 +111,15 @@ def main():
                 'Do not edit by hand - rebuild it instead. Every fact\n'
                 'here comes from the shelter\'s own page: name, breed,\n'
                 'sex, age and adoption fee. Photos are the pets\' own\n'
-                'listing photos; pets with no photo use the placeholder.\n'
+                'listing photos. Only pets with a real photo are listed\n'
+                'here; pets with no photo yet are tracked by the daily\n'
+                'checker and listed if a photo shows up later.\n'
                 '"""\n\n')
         f.write("SHELTER_USERS = %r\n\n" % (SHELTER_USERS,))
         f.write("SHELTER_PETS = %r\n" % (rows,))
-    print("Wrote %s with %d real shelter pets (%d with photos)"
-          % (out, len(rows), with_photos))
+    print("Wrote %s with %d real shelter pets (%d with photos, %d held"
+          " for no photo)"
+          % (out, len(rows), with_photos, held))
     for row in rows:
         print("  %s | %s | %s | %s | $%d | %s" % (
             row["shelter_name"], row["name"], row["breed"],

@@ -6,13 +6,19 @@ search. Every pet has a vet check. Money is held safe (escrow) and
 only released to the seller after the buyer confirms the pet arrived
 healthy.
 
-Two kinds of pets live here, kept clearly apart:
-- REAL SHELTER PETS - real dogs and cats at Friends of Eden Animal
-  Shelter and Rockingham County Animal Shelter, checked against the
-  shelters' own pages every day by check_shelters.py. You cannot buy
-  a shelter pet through this app - you call the shelter to adopt.
+Only real shelter pets are listed here, kept clearly apart
+from anything made up:
+- REAL SHELTER PETS - real dogs and cats at verified shelters and
+  rescues in North Carolina, Virginia, South Carolina, Tennessee
+  and Georgia, checked against the shelters' own pages every day
+  by check_shelters.py. No individual sellers, ever: every pet
+  comes from a real verified shelter or rescue. A pet is only
+  listed when it has its own real photo. You cannot buy a shelter
+  pet through this app - you call the shelter to adopt.
 - DEMO PETS - made-up example pets with made-up sellers, so you can
-  see how the safe payment and messaging work. They are labeled DEMO.
+  see how the safe payment and messaging work. They are labeled
+  DEMO and only exist in tests (seed_demo=True). They are never
+  listed on the live site.
 
 The demo sellers, reviews and money are fictional sample data only.
 There are no real payments: every payment step says "Demo - no real
@@ -52,7 +58,7 @@ def close_db(exc=None):
         db.close()
 
 
-def init_db():
+def init_db(seed_demo=False):
     db = get_db()
     db.executescript(
         """
@@ -166,11 +172,15 @@ def init_db():
             db.execute("ALTER TABLE pets ADD COLUMN %s %s" % (name, ddl))
     db.commit()
     if db.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0:
-        seed(db)
+        seed(db, seed_demo=seed_demo)
         db.commit()
 
 
-def seed(db):
+def seed(db, seed_demo=False):
+    # Demo pets are only seeded for testing (seed_demo=True). The live
+    # app never lists them: every pet on the live site is a real
+    # shelter pet. The demo logins below are still seeded, so the
+    # buyer, seller and admin accounts work for testing.
     users = [
         # name, email, password, role, phone, location, bio, id, phone, sales, since
         ("Alex Morgan", "buyer@verifiedpets.com", "buyer123", "buyer",
@@ -283,6 +293,10 @@ def seed(db):
          "No health certificate yet.",
          "Not yet - too young"),
     ]
+    if not seed_demo:
+        # The live site lists real shelter pets only. The demo pets
+        # below are seeded for testing only (seed_demo=True).
+        pets = []
     for p in pets:
         db.execute(
             "INSERT INTO pets (name, species, breed, age_months, age_label,"
@@ -937,9 +951,10 @@ def admin_check_shelters():
     import check_shelters
     result = check_shelters.run_check(DB_PATH)
     flash("Shelter check done. %d new pet%s added, %d updated, %d marked"
-          " adopted." % (result["added"],
+          " adopted, %d waiting for a photo." % (result["added"],
                          "" if result["added"] == 1 else "s",
-                         result["updated"], len(result["adopted"])))
+                         result["updated"], len(result["adopted"]),
+                         result["held"]))
     if result["adopted"]:
         flash("Marked adopted: " + ", ".join(result["adopted"]) + ".")
     if result["failed"]:

@@ -86,7 +86,23 @@ check("2 yrs 1 mo is 25 months", cs.age_to_months("2 yrs 1 mo") == 25)
 check("5 mos is 5 months", cs.age_to_months("5 mos") == 5)
 check("3 yrs is 36 months", cs.age_to_months("3 yrs") == 36)
 check("1 yr 7 mos is 19 months", cs.age_to_months("1 yr 7 mos") == 19)
-check("adult has no month count", cs.age_to_months("adult") is None)
+check("adult is about 3 years", cs.age_to_months("adult") == 36)
+check("young is about 1 year", cs.age_to_months("young") == 12)
+check("senior is about 7 years", cs.age_to_months("senior") == 84)
+check("puppy is about 3 months", cs.age_to_months("puppy") == 3)
+check("kitten is about 3 months", cs.age_to_months("kitten") == 3)
+check("word ages work in any case", cs.age_to_months("Adult") == 36)
+check("blank age still has no month count", cs.age_to_months("") is None)
+
+# 5b. Word-age pages parse, and kittens with no sex listed yet parse
+pets = cs.parse_available_pets(fixture("dekalb-lifeline-page1.html"))
+check("dekalb page 1 has 9 pets", len(pets) == 9)
+check("dekalb word ages parse",
+      all(p["age_months"] is not None for p in pets))
+pets = cs.parse_available_pets(fixture("atlanta-humane-page1.html"))
+check("atlanta humane page 1 has 9 pets", len(pets) == 9)
+unknown = [p for p in pets if p["sex"] == "Unknown"]
+check("kitten with no sex listed shows Unknown", len(unknown) == 1)
 
 # 6. Adoption fees match the shelters' own pages
 eden = [s for s in cs.SHELTERS if s["key"] == "eden"][0]
@@ -129,6 +145,28 @@ check("caswell puppy fee is 75", cs.fee_for(caswell, "Dog", 9) == 75)
 check("caswell adult cat fee is 30",
       cs.fee_for(caswell, "Cat", 24) == 30)
 check("caswell kitten fee is 50", cs.fee_for(caswell, "Cat", 5) == 50)
+
+# 6b. Every shelter's fees resolve to a real number
+for _s in cs.SHELTERS:
+    for _species in ("Dog", "Cat"):
+        for _age in (3, 24, 96):
+            _fee = cs.fee_for(_s, _species, _age)
+            check("fee for %s %s at %d months is a number"
+                  % (_s["key"], _species, _age),
+                  isinstance(_fee, int) and _fee >= 0)
+_kc = [s for s in cs.SHELTERS if s["key"] == "kitty-city-macon"][0]
+check("kitty-city dog fee falls back to the cat fee",
+      cs.fee_for(_kc, "Dog", 24) == 160)
+_mc = [s for s in cs.SHELTERS if s["key"] == "marion-county"][0]
+check("marion-county senior cat is free",
+      cs.fee_for(_mc, "Cat", 96) == 0)
+_yw = [s for s in cs.SHELTERS if s["key"] == "young-williams"][0]
+check("young-williams cat over 3 years is free",
+      cs.fee_for(_yw, "Cat", 96) == 0)
+_rc = [s for s in cs.SHELTERS if s["key"] == "roanoke-rcacp"][0]
+check("roanoke-rcacp cats are free",
+      cs.fee_for(_rc, "Cat", 24) == 0)
+check("90 shelters in the checker", len(cs.SHELTERS) == 90)
 
 # 7. The daily check: add, two-miss rule, and failed pages
 DB = os.path.join(HERE, "test_shelters.db")
@@ -210,7 +248,12 @@ def failing_fetcher(url):
     return None
 
 
-result = cs.run_check(DB, fetcher=eden_only_fetcher, download=False,
+# The tests never touch the network: pretend every photo download
+# works, so pets with a photo on the page are listed.
+_orig_download = cs.download_photo
+cs.download_photo = lambda url, dest: True
+
+result = cs.run_check(DB, fetcher=eden_only_fetcher, download=True,
                       log=False)
 check("check adds the 5 missing eden pets", result["added"] == 5)
 check("rockingham check failed and is reported",
@@ -231,7 +274,7 @@ check("shelter pets total is 7 now", n == 7)
 conn.close()
 
 # Second check with the same pages: Ghost is gone twice now.
-result = cs.run_check(DB, fetcher=eden_only_fetcher, download=False,
+result = cs.run_check(DB, fetcher=eden_only_fetcher, download=True,
                       log=False)
 conn = sqlite3.connect(DB)
 conn.row_factory = sqlite3.Row
@@ -243,14 +286,15 @@ check("ghost is reported adopted", "Ghost" in result["adopted"])
 conn.close()
 
 # A failed check changes nothing at all.
-before = cs.run_check(DB, fetcher=failing_fetcher, download=False,
+before = cs.run_check(DB, fetcher=failing_fetcher, download=True,
                       log=False)
 check("failed check adds nothing", before["added"] == 0)
 check("failed check adopts nothing", before["adopted"] == [])
 check("all shelters reported failed",
       len(before["failed"]) == len(cs.SHELTERS))
 
-# 8. A brand-new pet on a page gets added with the right fee
+# 8. A brand-new pet with no photo is tracked but NOT listed, and a
+# pet whose photo shows up later is listed then
 FAKE_PAGE = (
     '<html><body>{"availablePets":['
     '{"petId":12345678,"photoUrl":null,"primaryPhotoId":null,'
@@ -262,6 +306,10 @@ FAKE_PAGE = (
     ']}</body></html>'
 )
 
+FAKE_PAGE_PHOTO = FAKE_PAGE.replace(
+    '"photoUrl":null',
+    '"photoUrl":"https://example.com/newbie.jpg"')
+
 
 def fake_fetcher(url):
     if "88667" in url:
@@ -269,8 +317,17 @@ def fake_fetcher(url):
     return None
 
 
+def fake_photo_fetcher(url):
+    if "88667" in url:
+        return FAKE_PAGE_PHOTO
+    return None
+
+
+# No photo: Newbie is tracked, but nothing new is listed.
 result = cs.run_check(DB, fetcher=fake_fetcher, download=False, log=False)
-check("new pet added from a fresh page", result["added"] == 1)
+check("pet with no photo adds nothing to the listings",
+      result["added"] == 0)
+check("pet with no photo is held", result["held"] == 1)
 conn = sqlite3.connect(DB)
 conn.row_factory = sqlite3.Row
 newbie = conn.execute(
@@ -279,8 +336,27 @@ check("newbie is a shelter pet", newbie["source"] == "shelter")
 check("newbie fee is 125", newbie["price"] == 125)
 check("newbie has the placeholder photo",
       newbie["photo"] == "photo-coming-soon.svg")
-check("newbie is available", newbie["status"] == "available")
+check("newbie is held, not listed", newbie["status"] == "pending")
+listed = conn.execute(
+    "SELECT COUNT(*) FROM pets WHERE external_id = '12345678'"
+    " AND status = 'available'").fetchone()[0]
+check("newbie does not show in the listings", listed == 0)
 conn.close()
+
+# The photo shows up: Newbie is listed now.
+result = cs.run_check(DB, fetcher=fake_photo_fetcher, download=True,
+                      log=False)
+check("pet with a photo now is listed", result["added"] == 1)
+conn = sqlite3.connect(DB)
+conn.row_factory = sqlite3.Row
+newbie = conn.execute(
+    "SELECT * FROM pets WHERE external_id = '12345678'").fetchone()
+check("newbie has her own real photo",
+      newbie["photo"] == "shelter-12345678.jpg")
+check("newbie is listed now", newbie["status"] == "available")
+conn.close()
+
+cs.download_photo = _orig_download
 
 os.remove(DB)
 print(f"\n{PASSED} tests passed")

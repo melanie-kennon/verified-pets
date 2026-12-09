@@ -3,23 +3,25 @@
 A pet marketplace where every pet and every seller is checked first,
 so nobody loses money to scammers.
 
-**Two kinds of pets live here, kept clearly apart:**
+**Only real shelter pets are listed here. No individual sellers,
+ever** — every pet comes from a real verified shelter or rescue, so
+nobody can post a fake listing and take your money. That is how the
+site can say no scams at all.
 
-- **Real shelter pets** — real dogs and cats at 8 real shelters
-  around Eden, NC: Friends of Eden in Eden, Rockingham County in
-  Reidsville, Guilford County in Greensboro, Burlington Animal
-  Services in Burlington, Forsyth Humane Society in Winston-Salem,
-  Person County in Roxboro, Davidson County in Lexington, and the
-  Animal Protection Society of Caswell County in Yanceyville. Their
-  names, breeds, ages and adoption fees come straight from the
-  shelters' own Adopt-a-Pet pages, and the app checks those pages
-  every day to add new pets and mark adopted ones. You cannot buy a
-  shelter pet here — you call the shelter to adopt.
+- **Real shelter pets** — real dogs and cats at 90 verified shelters
+  and rescues in North Carolina, Virginia, South Carolina, Tennessee
+  and Georgia (see the list below). Their names, breeds, ages and
+  adoption fees come straight from the shelters' own Adopt-a-Pet
+  pages, and the app checks those pages every day to add new pets
+  and mark adopted ones. A pet is only listed when it has its own
+  real photo. You cannot buy a shelter pet here — you call the
+  shelter to adopt.
 - **Demo pets** — made-up example pets with made-up sellers, so you
   can see how the safe payment, messages and favorites work. They are
   labeled DEMO, and the money is pretend: every payment step says
   "Demo - no real money moves" and there are no card fields anywhere
-  in this project.
+  in this project. Demo pets only exist in the tests — they are never
+  listed on the live site.
 
 ## Why I built it
 
@@ -45,9 +47,8 @@ where your money is held safe until the pet is home with you, healthy.
 
 ## What is inside
 
-- **Find a Pet** — search only shows verified pets. Filter by species,
-  breed, size, town, and max price. Real shelter pets are listed
-  first, demo pets in their own section below.
+- **Find a Pet** — search only shows verified real shelter pets.
+  Filter by species, breed, size, town, and max price.
 - **Pet pages** — photo, price, vet record (vet name, clinic, check
   date, vaccines, health note, spayed / neutered), and the seller's
   checks, past sales, and reviews. Shelter pet pages show the
@@ -65,8 +66,9 @@ where your money is held safe until the pet is home with you, healthy.
   safety team.
 - **Safety tips** — never pay by gift card, never wire money, only pay
   inside Verified Pets, ask for a video call, meet in a safe place.
-- **List a Pet** — sellers send a listing for checking first. It only
-  shows in search after it is approved.
+- **List a Pet** — the listing form still exists for testing, but the
+  live site lists verified shelters and rescues only. No individual
+  seller listing is ever approved for the live site.
 - **Admin page** — the verification queue (approve or reject a listing),
   scam reports, all users, and the shelter check (see below).
 
@@ -74,67 +76,74 @@ where your money is held safe until the pet is home with you, healthy.
 
 Checked live on Dec 9, 2026 on the shelters' own Adopt-a-Pet pages.
 A pet is only listed here if the shelter's page lists it right now.
-488 real shelter pets from 8 shelters are listed here now.
+**12,652 real shelter pets from 90 shelters are listed here now**,
+every one with its own real photo. Another 175 real pets are tracked
+by the daily checker but not listed yet: 167 have no photo on the
+shelter's page, and 8 had a photo that would not download. They show
+up automatically if a photo appears.
 
-**Friends of Eden Animal Shelter** — 426 Palmer Ct, Eden, NC 27288,
-(336) 912-1178. Adoption fee **$125** for dogs and cats, and that
-covers the health check, vaccines, heartworm check, fecal, deworming
-and spay/neuter. Pets here now: Lola, Charlotte, Dottie, Cherry,
-Walter and Winston.
+**North Carolina — 23 shelters, 2,334 pets.** Biggest: Charlotte-
+Mecklenburg Animal Care & Control in Charlotte (287 pets), Wake
+County Animal Center in Raleigh (224), Burlington Animal Services
+(175). Also Friends of Eden in Eden ($125), Rockingham County in
+Reidsville (adult dogs $75, puppies $110, cats $15), Guilford County
+in Greensboro ($75), Forsyth Humane Society in Winston-Salem,
+Person County in Roxboro ($120), Davidson County in Lexington,
+Caswell County in Yanceyville, and 13 more across the state.
 
-**Rockingham County Animal Shelter** — 250 Cherokee Camp Road,
-Reidsville, NC 27320, (336) 394-0075. Adult dogs **$75**, puppies
-**$110**, all cats **$15**. That covers spay/neuter, microchip,
-rabies shot and deworming. 58 dogs and cats are listed here now,
-including Dayzee, Almond, Saber, Justice, Charlie, Rocky and Storm.
+**Virginia — 15 shelters, 1,652 pets.** Biggest: Lynchburg Humane
+Society (496 pets), Shenandoah Valley Animal Services Center in
+Lyndhurst (165), Operation Paws for Homes in Vienna (118). Also
+Peninsula Regional in Newport News, Lost Dog and Cat Rescue in Falls
+Church, Charlottesville-Albemarle SPCA, Isle of Wight County,
+Angels of Assisi in Roanoke, Chesapeake Animal Services, Roanoke
+Regional Center, Pittsylvania Pet Center, Gloucester-Mathews Humane
+Society, Pulaski County, Martinsville Henry County SPCA, and Suffolk
+Animal Control.
 
-**Guilford County Animal Services** — 980 Guilford College Rd.,
-Greensboro, NC 27409, (336) 641-3400 ext.3930. Dogs and cats **$75**,
-puppies and kittens **$75**, senior dogs **$25**, senior cats **$10**.
-That covers age-appropriate vaccines, rabies, microchip, spay/neuter,
-full body checkup and flea and tick treatment. 118 dogs and cats are
-listed here now, including Destini, Ash and Fate.
+**South Carolina — 15 shelters, 2,039 pets.** Biggest: Pawmetto
+Lifeline in Columbia (345 pets), Jayne H. Boswell Animal Shelter in
+Florence (195), Hallie Hill Animal Sanctuary in Hollywood (175).
+Also Darlington County Humane Society, Saint Frances Animal Center
+in Georgetown, Marlboro County Humane Society, Marion County Animal
+Shelter, Colleton County, York County Humane Society, Spartanburg
+Humane Society, Foster Paws Rescue, Greenwood Humane Society,
+Florence County Animal Shelter, Animal Protection League in Hopkins,
+and Charleston Animal Society.
 
-**Burlington Animal Services** — 221 Stone Quarry Rd, Burlington,
-NC 27217, (336) 578-0343. Dogs **$90**, cats **$50**. That covers
-spay/neuter, vaccines, deworming, flea treatment and a heartworm test
-for dogs 6 months or older. Fees are sometimes waived in adoption
-specials — call to confirm. 175 dogs and cats are listed here now,
-including TRUFFLE, SPARKLES and OBI.
+**Tennessee — 15 shelters, 1,791 pets.** Biggest: Memphis Animal
+Services (505 pets), Humane Educational Society of Chattanooga
+(242), McKamey Animal Center in Chattanooga (191). Also
+Elizabethton-Carter County, Cookeville-Putnam County, McMinn
+Regional in Athens, Young-Williams Animal Center in Knoxville
+(including its foster homes), Metro Nashville Animal Care and
+Control, Oak Ridge Animal Shelter, Blount County in Maryville,
+Greeneville-Greene County Humane Society, Cumberland County in
+Crossville, Williamson County in Franklin, and Jackson Animal Care
+Center.
 
-**Forsyth Humane Society** — 4881 Country Club Road, Winston Salem,
-NC 27104, (336) 721-1303. Adult dogs **$225**, puppies **$250**,
-senior dogs **$75**; adult cats **$125**, kittens **$150**, senior
-cats **$50**. That covers spay/neuter, microchip, age-appropriate
-care and a free wellness visit. 26 dogs and cats are listed here
-now, including Tommy Boy, Cody and Maggie Mae.
+**Georgia — 22 shelters, 4,836 pets.** Biggest: DeKalb County Animal
+Services in Chamblee (970 pets), Fulton County Animal Services in
+Atlanta (843), Furkids Animal Rescue in Cumming (710). Also LifeLine
+Animal Project in Atlanta, PAWS Humane in Columbus, Coweta County
+in Newnan, Atlanta Humane Society, Madison Oglethorpe Animal
+Shelter, Coco's Cupboard in Peachtree City, Fayette County, Toccoa-
+Stephens County, Friends of Shelter Animals for Cobb, PAWS Atlanta
+in Decatur, Floyd County in Rome, Cobb County, Chatham County in
+Savannah, Kitty City Cat Rescue in Macon, Hall County in Gainesville,
+Macon-Bibb Animal Services, Cat Rangers in Buford, Street Paws in
+Locust Grove, and the Humane Society of Greater Savannah.
 
-**Person County Animal Services** — 2103 Chub Lake Road, Roxboro,
-NC 27574, (336) 597-1741. Adoption fee **$120** for dogs and cats.
-That covers spay/neuter, age-appropriate vaccinations, heartworm
-testing for dogs, deworming, flea/tick preventative and microchip.
-28 dogs and cats are listed here now, including Vera, Sally and
-Marie.
-
-**Davidson County Animal Shelter** — 490 Glendale Road, Lexington,
-NC 27292, (336) 357-0805. Dogs **$95**, cats **$75**. That covers
-spay/neuter, age-appropriate vaccines and microchip. 31 dogs and
-cats are listed here now, including Cilantro, Bravo and Link.
-
-**Animal Protection Society of Caswell County** — 836 County Home
-Road, Yanceyville, NC 27379, (336) 694-4921. Dogs **$50**, puppies
-**$75**, cats **$30**, kittens **$50**. That covers rabies vaccine,
-spaying or neutering, 1st round of annual shots and initial
-deworming. 46 dogs and cats are listed here now, including Hendrixx,
-Ginger and Addie.
-
-Photos are the pets' own listing photos from Adopt-a-Pet. Pets with
-no photo yet show a "Photo coming soon" box instead — never another
-pet's photo.
+Every shelter's address, phone, adoption fees and what the fee
+covers are in `check_shelters.py` — nothing was invented. Photos are
+the pets' own listing photos from Adopt-a-Pet. A pet with no photo
+is never listed with a placeholder or another pet's photo: it is
+tracked by the daily checker and listed only when its own real
+photo shows up.
 
 ## The daily shelter check
 
-`check_shelters.py` looks at all 8 shelters' Adopt-a-Pet pages and
+`check_shelters.py` looks at all 90 shelters' Adopt-a-Pet pages and
 updates the app:
 
 - a pet that just showed up gets added as a real shelter listing
@@ -174,7 +183,10 @@ The admin page also shows the last few checks and what they found.
 | Seller (Sarah) | seller@verifiedpets.com | seller123 |
 | Admin | admin@verifiedpets.com | admin123 |
 
-## The demo pets (all fictional)
+## The demo pets (all fictional, tests only)
+
+These pets only exist when the tests run. They are never listed on
+the live site.
 
 | Pet | Breed | Age | Price |
 |---|---|---|---|
@@ -235,8 +247,8 @@ python3 test_app.py
 python3 test_check_shelters.py
 ```
 
-They test: only verified pets show in search, real shelter pets and
-demo pets stay in their own sections, shelter pet pages show the
+They test: only verified pets show in search, real shelter pets
+show with no demo pets on the live list, shelter pet pages show the
 shelter and no buy button, filters work, pet pages show the vet
 record, logins work, favorites and messages save, the safe payment
 steps work in order, scam reports save, the admin can approve and

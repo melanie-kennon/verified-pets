@@ -16,7 +16,7 @@ if os.path.exists(appmod.DB_PATH):
 client = appmod.app.test_client()
 
 with appmod.app.app_context():
-    appmod.init_db()
+    appmod.init_db(seed_demo=True)
 
 PASSED = 0
 
@@ -42,25 +42,25 @@ check("home shows Luna", b"Luna" in r.data)
 check("home shows verified badge", b"Verified Pet" in r.data)
 check("home shows real shelter pets", b"Verified Shelter" in r.data)
 check("home shows Lola the shelter cat", b"Lola" in r.data)
-check("home shows 488 real shelter pets", b"488 real shelter pets" in r.data)
+check("home shows 12652 real shelter pets", b"12652 real shelter pets" in r.data)
 check("home shows 6 demo pets", b"6 demo pets" in r.data)
 check("home does NOT show pending demo Rocky",
-      b"French Bulldog" not in r.data)
+      b"$1,800" not in r.data)
 check("home shows shelter Rocky", b"Rocky" in r.data)
 
 # 2. Filters work
 r = client.get("/?species=Cat")
 check("cat filter shows Luna", b"Luna" in r.data)
-check("cat filter hides Buddy", b"Buddy" not in r.data)
+check("cat filter hides demo Buddy", b"$950" not in r.data)
 r = client.get("/?species=Dog&max_price=700")
-check("price filter shows Biscuit", b"Biscuit" in r.data)
-check("price filter hides Buddy", b"Buddy" not in r.data)
+check("price filter shows Biscuit", b"$650" in r.data)
+check("price filter hides Buddy", b"$950" not in r.data)
 r = client.get("/?q=Husky")
 check("search finds Storm", b"Storm" in r.data)
 check("search hides Muffin", b"Muffin" not in r.data)
 r = client.get("/?size=Small")
 check("size filter shows Muffin", b"Muffin" in r.data)
-check("size filter hides Storm", b"Storm" not in r.data)
+check("size filter hides Storm", b"$850" not in r.data)
 
 # 3. Pet detail shows vet record and seller checks
 r = client.get("/pet/1")
@@ -157,10 +157,11 @@ check("admin sees Rocky waiting", b"Rocky" in r.data)
 r = client.post("/admin/verify/7/approve", follow_redirects=True)
 check("admin approves Rocky", b"now verified and listed" in r.data)
 r = client.get("/")
-check("approved Rocky now shows in search", b"Rocky" in r.data)
+check("approved Rocky now shows in search", b"$1800" in r.data)
 # add a second pending pet to test reject
-# (named Midnight so it cannot match a real shelter pet - Forsyth
-# has a real dog called Shadow)
+# (named Quibbles so it cannot match a real shelter pet - real
+# shelter pets are now called Midnight, Pippa, Rocky, Shadow
+# and Coco)
 with appmod.app.app_context():
     db = appmod.get_db()
     cur = db.execute(
@@ -168,17 +169,17 @@ with appmod.app.app_context():
         " size, gender, price, location, seller_id, photo, description,"
         " verified, verification_status, vet_name, vet_clinic, vet_date,"
         " vaccines, health_note, spayed_neutered, status)"
-        " VALUES ('Midnight', 'Dog', 'Labrador', 4, '4 months', 'Large',"
+        " VALUES ('Quibbles', 'Dog', 'Labrador', 4, '4 months', 'Large',"
         " 'Male', 500, 'Eden, NC', 7, 'lab.jpg', 'Test pet.', 0,"
         " 'pending', 'None', 'None', 'None', 'None', 'None', 'No',"
         " 'pending')")
-    shadow_id = cur.lastrowid
+    quibbles_id = cur.lastrowid
     db.commit()
-r = client.post("/admin/verify/%d/reject" % shadow_id,
+r = client.post("/admin/verify/%d/reject" % quibbles_id,
                 follow_redirects=True)
-check("admin rejects Midnight", b"was rejected" in r.data)
+check("admin rejects Quibbles", b"was rejected" in r.data)
 r = client.get("/")
-check("rejected Midnight never shows", b"Midnight" not in r.data)
+check("rejected Quibbles never shows", b"Quibbles" not in r.data)
 
 # 14. Buyers and sellers cannot open admin pages
 client.get("/logout")
@@ -190,7 +191,7 @@ check("buyer blocked from admin", b"cannot open that page" in r.data)
 client.get("/logout")
 login("seller@verifiedpets.com", "seller123")
 r = client.post("/list-pet", data={
-    "name": "Pippa", "species": "Dog", "breed": "Poodle",
+    "name": "Zigzag", "species": "Dog", "breed": "Poodle",
     "age_months": "5", "age_label": "5 months", "size": "Small",
     "gender": "Female", "price": "700", "location": "Eden, NC",
     "description": "Sweet poodle.", "vet_name": "Dr. Emily Carter",
@@ -198,7 +199,7 @@ r = client.post("/list-pet", data={
     "vaccines": "DHPP"}, follow_redirects=True)
 check("list a pet sends for checking", b"sent for checking" in r.data)
 r = client.get("/")
-check("new listing not in search until approved", b"Pippa" not in r.data)
+check("new listing not in search until approved", b"Zigzag" not in r.data)
 
 # 16. Real shelter pets: own section, shelter page, no buying
 with appmod.app.app_context():
@@ -210,7 +211,7 @@ with appmod.app.app_context():
         " AND external_id = '43604898'").fetchone()["id"]
     n_shelter = appmod.get_db().execute(
         "SELECT COUNT(*) FROM pets WHERE source = 'shelter'").fetchone()[0]
-check("488 shelter pets seeded", n_shelter == 488)
+check("12652 shelter pets seeded", n_shelter == 12652)
 r = client.get("/pet/%d" % lola_id)
 check("shelter pet page loads", r.status_code == 200)
 check("shelter page shows Verified Shelter badge",
@@ -247,26 +248,23 @@ def _read_fixture(name):
 
 def _test_fetcher(url):
     import re as _re
-    # Adopt-a-Pet shelter id -> (fixture name pattern, last page saved)
-    pages = {
-        "88667": ("foe-shelter-page.html", 1),
-        "74733": ("rockingham-page%d.html", 7),
-        "92807": ("guilford-page%d.html", 14),
-        "87603": ("burlington-page%d.html", 20),
-        "128360": ("forsyth-page%d.html", 3),
-        "191206": ("person-page%d.html", 4),
-        "91287": ("davidson-page%d.html", 4),
-        "74434": ("caswell-page%d.html", 6),
-    }
-    for shelter_id, (pattern, last_page) in pages.items():
-        if shelter_id in url:
-            m = _re.search(r"page=(\d+)", url)
-            page = int(m.group(1)) if m else 1
-            if page > last_page:
+    # Every shelter in the checker, matched by its Adopt-a-Pet id.
+    # Fixtures are <key>-page<N>.html, except Eden's one page.
+    for shelter in csmod.SHELTERS:
+        m = _re.search(r"/shelter/(\d+)-", shelter["page_url"])
+        if not m or m.group(1) not in url:
+            continue
+        key = shelter["key"]
+        pm = _re.search(r"page=(\d+)", url)
+        page = int(pm.group(1)) if pm else 1
+        if key == "eden":
+            if page > 1:
                 return None
-            if "%d" in pattern:
-                return _read_fixture(pattern % page)
-            return _read_fixture(pattern)
+            return _read_fixture("foe-shelter-page.html")
+        name = "%s-page%d.html" % (key, page)
+        if not os.path.exists(os.path.join(FIXTURES, name)):
+            return None
+        return _read_fixture(name)
     return None
 
 
@@ -284,5 +282,26 @@ check("admin page shows shelter checks",
       b"Friends of Eden Animal Shelter" in r.data)
 csmod.fetch_page = _orig_fetch
 csmod.download_photo = _orig_download
+
+# 18. Live behaviour: no demo pets are seeded by default
+client.get("/logout")
+demo_off_db = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           "test_no_demo.db")
+if os.path.exists(demo_off_db):
+    os.remove(demo_off_db)
+appmod.DB_PATH = demo_off_db
+with appmod.app.app_context():
+    appmod.init_db()
+r = client.get("/")
+check("live home shows no demo pets", b"$950" not in r.data)
+check("live home shows no demo Waffles", b"$1,200" not in r.data)
+check("live home shows no demo section", b"Demo pets" not in r.data)
+check("live home still shows shelter pets", b"Verified Shelter" in r.data)
+check("live home shows the shelter count", b"real shelter pet" in r.data)
+login("buyer@verifiedpets.com", "buyer123")
+r = client.get("/")
+check("demo buyer login still works with no demo pets",
+      b"Hi, Alex Morgan (buyer)" in r.data)
+os.remove(demo_off_db)
 
 print(f"\n{PASSED} tests passed")

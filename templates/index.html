@@ -2,10 +2,10 @@
 {% block title %}Find a Verified Pet - Verified Pets{% endblock %}
 {% block content %}
 <h1>Find a pet you can trust</h1>
-<p class="lead">Every pet here is verified first. Real shelter pets come from
-real shelters near Eden and are checked every day. Demo pets are
-made-up examples that show how the safe payment works. If a pet is
-not verified, it does not show up here at all.</p>
+<p class="lead">Every pet here is a real pet from a real verified shelter or
+rescue in North Carolina, Virginia, South Carolina, Tennessee or
+Georgia, checked every day. No private sellers, no made-up listings.
+If a pet is not verified, it does not show up here at all.</p>
 
 <form method="get" class="card card-body mb-4">
   <div class="row g-2">
@@ -55,12 +55,13 @@ not verified, it does not show up here at all.</p>
   </div>
 </form>
 
-<h2>Real shelter pets near Eden</h2>
-<p>These are <strong>real pets</strong> at two real shelters, checked against
-the shelters' own pages every day: Friends of Eden Animal Shelter in Eden
-and Rockingham County Animal Shelter in Reidsville. You cannot buy a
+<h2>Real shelter pets</h2>
+<p>These are <strong>real pets</strong> at real verified shelters and rescues
+in North Carolina, Virginia, South Carolina, Tennessee and Georgia,
+checked against the shelters' own pages every day. You cannot buy a
 shelter pet here — call the shelter to meet the pet and ask about
-adopting. The adoption fee is shown on each pet.</p>
+adopting. The adoption fee is shown on each pet. Every pet shown here
+has its own real photo.</p>
 <p><strong>{{ shelter_pets|length }} real shelter pet{{ 's' if shelter_pets|length != 1 }}</strong></p>
 <div class="row">
   {% for pet in shelter_pets %}
@@ -70,6 +71,7 @@ adopting. The adoption fee is shown on each pet.</p>
   {% endfor %}
 </div>
 
+{% if demo_pets %}
 <h2>Demo pets — made-up examples</h2>
 <p>These pets are <strong>not real</strong>. They are made-up examples so you
 can see how the safe payment, messages and favorites work. The money
@@ -82,4 +84,5 @@ here is pretend — no real money moves.</p>
   <p>No demo pets match that search. Try clearing a filter.</p>
   {% endfor %}
 </div>
+{% endif %}
 {% endblock %}
