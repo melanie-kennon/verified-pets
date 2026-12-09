@@ -1,0 +1,722 @@
+[
+ {
+  "key": "eden",
+  "name": "Friends of Eden Animal Shelter",
+  "email": "shelter-eden@verifiedpets.com",
+  "phone": "(336) 912-1178",
+  "location": "Eden, NC",
+  "bio": "Real animal shelter in Eden, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "rockingham",
+  "name": "Rockingham County Animal Shelter",
+  "email": "shelter-rockingham@verifiedpets.com",
+  "phone": "(336) 394-0075",
+  "location": "Reidsville, NC",
+  "bio": "Real animal shelter in Reidsville, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "guilford",
+  "name": "Guilford County Animal Services",
+  "email": "shelter-guilford@verifiedpets.com",
+  "phone": "(336) 641-3400 ext.3930",
+  "location": "Greensboro, NC",
+  "bio": "Real animal shelter in Greensboro, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "burlington",
+  "name": "Burlington Animal Services",
+  "email": "shelter-burlington@verifiedpets.com",
+  "phone": "(336) 578-0343",
+  "location": "Burlington, NC",
+  "bio": "Real animal shelter in Burlington, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "forsyth",
+  "name": "Forsyth Humane Society",
+  "email": "shelter-forsyth@verifiedpets.com",
+  "phone": "(336) 721-1303",
+  "location": "Winston-Salem, NC",
+  "bio": "Real animal shelter in Winston-Salem, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "person",
+  "name": "Person County Animal Services",
+  "email": "shelter-person@verifiedpets.com",
+  "phone": "(336) 597-1741",
+  "location": "Roxboro, NC",
+  "bio": "Real animal shelter in Roxboro, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "davidson",
+  "name": "Davidson County Animal Shelter",
+  "email": "shelter-davidson@verifiedpets.com",
+  "phone": "(336) 357-0805",
+  "location": "Lexington, NC",
+  "bio": "Real animal shelter in Lexington, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "caswell",
+  "name": "Animal Protection Society of Caswell County",
+  "email": "shelter-caswell@verifiedpets.com",
+  "phone": "(336) 694-4921",
+  "location": "Yanceyville, NC",
+  "bio": "Real animal shelter in Yanceyville, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "memphis-animal-services",
+  "name": "Memphis Animal Services",
+  "email": "shelter-memphis-animal-services@verifiedpets.com",
+  "phone": "(901) 636-1416",
+  "location": "Memphis, TN",
+  "bio": "Real animal shelter in Memphis, TN. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "hes-chattanooga",
+  "name": "Humane Educational Society of Chattanooga",
+  "email": "shelter-hes-chattanooga@verifiedpets.com",
+  "phone": "(423) 624-5302",
+  "location": "Chattanooga, TN",
+  "bio": "Real animal shelter in Chattanooga, TN. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "mckamey",
+  "name": "McKamey Animal Center",
+  "email": "shelter-mckamey@verifiedpets.com",
+  "phone": "(423) 305-6500",
+  "location": "Chattanooga, TN",
+  "bio": "Real animal shelter in Chattanooga, TN. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "elizabethton-carter",
+  "name": "Elizabethton-Carter County Animal Shelter",
+  "email": "shelter-elizabethton-carter@verifiedpets.com",
+  "phone": "(423) 547-6359",
+  "location": "Elizabethton, TN",
+  "bio": "Real animal shelter in Elizabethton, TN. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "cookeville-putnam",
+  "name": "Cookeville-Putnam County Animal Shelter",
+  "email": "shelter-cookeville-putnam@verifiedpets.com",
+  "phone": "(931) 526-3647",
+  "location": "Cookeville, TN",
+  "bio": "Real animal shelter in Cookeville, TN. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "mcminn-regional",
+  "name": "McMinn Regional Humane Society",
+  "email": "shelter-mcminn-regional@verifiedpets.com",
+  "phone": "(423) 744-9548",
+  "location": "Athens, TN",
+  "bio": "Real animal shelter in Athens, TN. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "young-williams",
+  "name": "Young-Williams Animal Center",
+  "email": "shelter-young-williams@verifiedpets.com",
+  "phone": "(865) 433-9922 ext. 2003",
+  "location": "Knoxville, TN",
+  "bio": "Real animal shelter in Knoxville, TN. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "metro-animal-control",
+  "name": "Metro Nashville Animal Care and Control",
+  "email": "shelter-metro-animal-control@verifiedpets.com",
+  "phone": "(615) 862-7928",
+  "location": "Nashville, TN",
+  "bio": "Real animal shelter in Nashville, TN. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "oak-ridge",
+  "name": "Oak Ridge Animal Shelter",
+  "email": "shelter-oak-ridge@verifiedpets.com",
+  "phone": "(865) 425-3423",
+  "location": "Oak Ridge, TN",
+  "bio": "Real animal shelter in Oak Ridge, TN. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "blount-county",
+  "name": "Blount County Animal Center",
+  "email": "shelter-blount-county@verifiedpets.com",
+  "phone": "(865) 980-6244",
+  "location": "Maryville, TN",
+  "bio": "Real animal shelter in Maryville, TN. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "greeneville",
+  "name": "Greeneville-Greene County Humane Society",
+  "email": "shelter-greeneville@verifiedpets.com",
+  "phone": "(423) 639-4771",
+  "location": "Greeneville, TN",
+  "bio": "Real animal shelter in Greeneville, TN. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "cumberland-county",
+  "name": "Cumberland County Animal Shelter",
+  "email": "shelter-cumberland-county@verifiedpets.com",
+  "phone": "(931) 484-8525",
+  "location": "Crossville, TN",
+  "bio": "Real animal shelter in Crossville, TN. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "young-williams-foster",
+  "name": "Young-Williams Animal Center - Pets in Foster Homes",
+  "email": "shelter-young-williams-foster@verifiedpets.com",
+  "phone": "(865) 433-9922",
+  "location": "Knoxville, TN",
+  "bio": "Real animal shelter in Knoxville, TN. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "williamson",
+  "name": "Williamson County Animal Center",
+  "email": "shelter-williamson@verifiedpets.com",
+  "phone": "(615) 790-5590",
+  "location": "Franklin, TN",
+  "bio": "Real animal shelter in Franklin, TN. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "jackson-animal-care",
+  "name": "Jackson Animal Care Center",
+  "email": "shelter-jackson-animal-care@verifiedpets.com",
+  "phone": "(731) 422-7028",
+  "location": "Jackson, TN",
+  "bio": "Real animal shelter in Jackson, TN. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "lynchburg-humane",
+  "name": "Lynchburg Humane Society",
+  "email": "shelter-lynchburg-humane@verifiedpets.com",
+  "phone": "(434) 448-0088",
+  "location": "Lynchburg, VA",
+  "bio": "Real animal shelter in Lynchburg, VA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "shenandoah-valley-asc",
+  "name": "Shenandoah Valley Animal Services Center",
+  "email": "shelter-shenandoah-valley-asc@verifiedpets.com",
+  "phone": "(540) 943-5142",
+  "location": "Lyndhurst, VA",
+  "bio": "Real animal shelter in Lyndhurst, VA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "operation-paws-homes",
+  "name": "Operation Paws for Homes, Inc.",
+  "email": "shelter-operation-paws-homes@verifiedpets.com",
+  "phone": "(703) 344-7320",
+  "location": "Vienna, VA",
+  "bio": "Real animal shelter in Vienna, VA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "peninsula-regional",
+  "name": "Peninsula Regional Animal Shelter",
+  "email": "shelter-peninsula-regional@verifiedpets.com",
+  "phone": "(757) 933-8900",
+  "location": "Newport News, VA",
+  "bio": "Real animal shelter in Newport News, VA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "lost-dog-cat-rescue",
+  "name": "Lost Dog and Cat Rescue Foundation",
+  "email": "shelter-lost-dog-cat-rescue@verifiedpets.com",
+  "phone": "(703) 295-3647",
+  "location": "Falls Church, VA",
+  "bio": "Real animal shelter in Falls Church, VA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "charlottesville-albemarle-spca",
+  "name": "Charlottesville-Albemarle SPCA",
+  "email": "shelter-charlottesville-albemarle-spca@verifiedpets.com",
+  "phone": "(434) 973-5959",
+  "location": "Charlottesville, VA",
+  "bio": "Real animal shelter in Charlottesville, VA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "isle-of-wight",
+  "name": "Isle of Wight County Animal Services",
+  "email": "shelter-isle-of-wight@verifiedpets.com",
+  "phone": "(757) 365-6318",
+  "location": "Windsor, VA",
+  "bio": "Real animal shelter in Windsor, VA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "angels-of-assisi",
+  "name": "Angels of Assisi",
+  "email": "shelter-angels-of-assisi@verifiedpets.com",
+  "phone": "(540) 344-8707",
+  "location": "Roanoke, VA",
+  "bio": "Real animal shelter in Roanoke, VA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "chesapeake-animal-services",
+  "name": "Chesapeake Animal Services",
+  "email": "shelter-chesapeake-animal-services@verifiedpets.com",
+  "phone": "(757) 382-8080",
+  "location": "Chesapeake, VA",
+  "bio": "Real animal shelter in Chesapeake, VA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "roanoke-rcacp",
+  "name": "Regional Center for Animal Control & Protection",
+  "email": "shelter-roanoke-rcacp@verifiedpets.com",
+  "phone": "(540) 344-4922",
+  "location": "Roanoke, VA",
+  "bio": "Real animal shelter in Roanoke, VA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "pittsylvania-pet-center",
+  "name": "Pittsylvania Pet Center",
+  "email": "shelter-pittsylvania-pet-center@verifiedpets.com",
+  "phone": "(434) 432-1989 ext. 105",
+  "location": "Chatham, VA",
+  "bio": "Real animal shelter in Chatham, VA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "gloucester-mathews",
+  "name": "Gloucester-Mathews Humane Society",
+  "email": "shelter-gloucester-mathews@verifiedpets.com",
+  "phone": "(804) 693-5520 ext. 102",
+  "location": "Gloucester, VA",
+  "bio": "Real animal shelter in Gloucester, VA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "pulaski-county",
+  "name": "Pulaski County Animal Shelter",
+  "email": "shelter-pulaski-county@verifiedpets.com",
+  "phone": "(540) 674-8359",
+  "location": "Dublin, VA",
+  "bio": "Real animal shelter in Dublin, VA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "martinsville-spca",
+  "name": "Martinsville Henry County SPCA",
+  "email": "shelter-martinsville-spca@verifiedpets.com",
+  "phone": "(276) 638-7297",
+  "location": "Martinsville, VA",
+  "bio": "Real animal shelter in Martinsville, VA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "suffolk-animal-control",
+  "name": "Suffolk Animal Control",
+  "email": "shelter-suffolk-animal-control@verifiedpets.com",
+  "phone": "(757) 514-7855",
+  "location": "Suffolk, VA",
+  "bio": "Real animal shelter in Suffolk, VA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "dekalb-lifeline",
+  "name": "DeKalb County Animal Services",
+  "email": "shelter-dekalb-lifeline@verifiedpets.com",
+  "phone": "(404) 294-2165",
+  "location": "Chamblee, GA",
+  "bio": "Real animal shelter in Chamblee, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "fulton-lifeline",
+  "name": "Fulton County Animal Services",
+  "email": "shelter-fulton-lifeline@verifiedpets.com",
+  "phone": "(404) 613-0358",
+  "location": "Atlanta, GA",
+  "bio": "Real animal shelter in Atlanta, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "lifeline-atlanta",
+  "name": "LifeLine Animal Project",
+  "email": "shelter-lifeline-atlanta@verifiedpets.com",
+  "phone": "(404) 292-8800",
+  "location": "Atlanta, GA",
+  "bio": "Real animal shelter in Atlanta, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "paws-humane-columbus",
+  "name": "PAWS Humane",
+  "email": "shelter-paws-humane-columbus@verifiedpets.com",
+  "phone": "(706) 565-0035 ext. 202",
+  "location": "Columbus, GA",
+  "bio": "Real animal shelter in Columbus, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "coweta",
+  "name": "Coweta County Animal Services",
+  "email": "shelter-coweta@verifiedpets.com",
+  "phone": "(770) 254-3735",
+  "location": "Newnan, GA",
+  "bio": "Real animal shelter in Newnan, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "atlanta-humane",
+  "name": "Atlanta Humane Society",
+  "email": "shelter-atlanta-humane@verifiedpets.com",
+  "phone": "(404) 875-5331",
+  "location": "Atlanta, GA",
+  "bio": "Real animal shelter in Atlanta, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "madison-oglethorpe",
+  "name": "Madison Oglethorpe Animal Shelter",
+  "email": "shelter-madison-oglethorpe@verifiedpets.com",
+  "phone": "(706) 795-2868",
+  "location": "Danielsville, GA",
+  "bio": "Real animal shelter in Danielsville, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "cocos-cupboard",
+  "name": "Coco's Cupboard",
+  "email": "shelter-cocos-cupboard@verifiedpets.com",
+  "phone": "(404) 721-2626",
+  "location": "Peachtree City, GA",
+  "bio": "Real animal shelter in Peachtree City, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "fayette-county",
+  "name": "Fayette County Animal Shelter",
+  "email": "shelter-fayette-county@verifiedpets.com",
+  "phone": "(770) 631-7210",
+  "location": "Peachtree City, GA",
+  "bio": "Real animal shelter in Peachtree City, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "toccoa-stephens",
+  "name": "Toccoa-Stephens County Humane Shelter",
+  "email": "shelter-toccoa-stephens@verifiedpets.com",
+  "phone": "(706) 282-3275",
+  "location": "Toccoa, GA",
+  "bio": "Real animal shelter in Toccoa, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "fosac-cobb",
+  "name": "Friends of Shelter Animals for Cobb",
+  "email": "shelter-fosac-cobb@verifiedpets.com",
+  "phone": "(770) 499-4136",
+  "location": "Marietta, GA",
+  "bio": "Real animal shelter in Marietta, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "paws-atlanta",
+  "name": "PAWS Atlanta",
+  "email": "shelter-paws-atlanta@verifiedpets.com",
+  "phone": "(770) 593-1155",
+  "location": "Decatur, GA",
+  "bio": "Real animal shelter in Decatur, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "floyd-county",
+  "name": "Floyd County Animal Control",
+  "email": "shelter-floyd-county@verifiedpets.com",
+  "phone": "(706) 236-4537",
+  "location": "Rome, GA",
+  "bio": "Real animal shelter in Rome, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "cobb-county",
+  "name": "Cobb County Animal Services",
+  "email": "shelter-cobb-county@verifiedpets.com",
+  "phone": "(770) 499-4136",
+  "location": "Marietta, GA",
+  "bio": "Real animal shelter in Marietta, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "chatham-county",
+  "name": "Chatham County Animal Services",
+  "email": "shelter-chatham-county@verifiedpets.com",
+  "phone": "(912) 652-6575",
+  "location": "Savannah, GA",
+  "bio": "Real animal shelter in Savannah, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "kitty-city-macon",
+  "name": "Kitty City Cat Rescue",
+  "email": "shelter-kitty-city-macon@verifiedpets.com",
+  "phone": "(478) 305-7799",
+  "location": "Macon, GA",
+  "bio": "Real animal shelter in Macon, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "hall-county",
+  "name": "Hall County Animal Shelter",
+  "email": "shelter-hall-county@verifiedpets.com",
+  "phone": "(678) 450-1587",
+  "location": "Gainesville, GA",
+  "bio": "Real animal shelter in Gainesville, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "bcso-macon",
+  "name": "BCSO Animal Services",
+  "email": "shelter-bcso-macon@verifiedpets.com",
+  "phone": "(478) 621-6774",
+  "location": "Macon, GA",
+  "bio": "Real animal shelter in Macon, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "furkids",
+  "name": "Furkids Animal Rescue and Shelters",
+  "email": "shelter-furkids@verifiedpets.com",
+  "phone": "(770) 613-0880",
+  "location": "Cumming, GA",
+  "bio": "Real animal shelter in Cumming, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "cat-rangers",
+  "name": "Cat Rangers",
+  "email": "shelter-cat-rangers@verifiedpets.com",
+  "phone": "(770) 831-5513",
+  "location": "Buford, GA",
+  "bio": "Real animal shelter in Buford, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "street-paws",
+  "name": "Street Paws, Inc.",
+  "email": "shelter-street-paws@verifiedpets.com",
+  "phone": "(678) 782-7032",
+  "location": "Locust Grove, GA",
+  "bio": "Real animal shelter in Locust Grove, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "savannah-humane",
+  "name": "The Humane Society of Greater Savannah",
+  "email": "shelter-savannah-humane@verifiedpets.com",
+  "phone": "(912) 354-9515 ext.106",
+  "location": "Savannah, GA",
+  "bio": "Real animal shelter in Savannah, GA. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "wake-county",
+  "name": "Wake County Animal Center",
+  "email": "shelter-wake-county@verifiedpets.com",
+  "phone": "(919) 212-7387",
+  "location": "Raleigh, NC",
+  "bio": "Real animal shelter in Raleigh, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "mecklenburg",
+  "name": "Charlotte-Mecklenburg Animal Care & Control",
+  "email": "shelter-mecklenburg@verifiedpets.com",
+  "phone": "(704) 336-7600",
+  "location": "Charlotte, NC",
+  "bio": "Real animal shelter in Charlotte, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "rutherford-county",
+  "name": "Rutherford County Animal Control Services",
+  "email": "shelter-rutherford-county@verifiedpets.com",
+  "phone": "(828) 980-0016",
+  "location": "Rutherfordton, NC",
+  "bio": "Real animal shelter in Rutherfordton, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "spca-wake",
+  "name": "SPCA of Wake County",
+  "email": "shelter-spca-wake@verifiedpets.com",
+  "phone": "(919) 772-2326",
+  "location": "Raleigh, NC",
+  "bio": "Real animal shelter in Raleigh, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "carteret-humane",
+  "name": "Carteret County Humane Society & Animal Shelter",
+  "email": "shelter-carteret-humane@verifiedpets.com",
+  "phone": "(252) 247-7744",
+  "location": "Newport, NC",
+  "bio": "Real animal shelter in Newport, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "currituck",
+  "name": "Currituck County Animal Services and Control",
+  "email": "shelter-currituck@verifiedpets.com",
+  "phone": "(252) 453-8682",
+  "location": "Barco, NC",
+  "bio": "Real animal shelter in Barco, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "lenoir-spca",
+  "name": "Lenoir County SPCA",
+  "email": "shelter-lenoir-spca@verifiedpets.com",
+  "phone": "(252) 520-0003",
+  "location": "Kinston, NC",
+  "bio": "Real animal shelter in Kinston, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "gaston-county",
+  "name": "Gaston County Animal Care and Enforcement",
+  "email": "shelter-gaston-county@verifiedpets.com",
+  "phone": "(704) 922-8677",
+  "location": "Gastonia, NC",
+  "bio": "Real animal shelter in Gastonia, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "foothills-humane",
+  "name": "Foothills Humane Society",
+  "email": "shelter-foothills-humane@verifiedpets.com",
+  "phone": "(828) 863-4444",
+  "location": "Columbus, NC",
+  "bio": "Real animal shelter in Columbus, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "craven-pamlico",
+  "name": "Craven-Pamlico Animal Services",
+  "email": "shelter-craven-pamlico@verifiedpets.com",
+  "phone": "(252) 637-4606",
+  "location": "New Bern, NC",
+  "bio": "Real animal shelter in New Bern, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "outer-banks-spca",
+  "name": "Outer Banks SPCA & Dare County Animal Shelter",
+  "email": "shelter-outer-banks-spca@verifiedpets.com",
+  "phone": "(252) 475-5620",
+  "location": "Manteo, NC",
+  "bio": "Real animal shelter in Manteo, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "pitt-county",
+  "name": "Pitt County Animal Services",
+  "email": "shelter-pitt-county@verifiedpets.com",
+  "phone": "(252) 902-1726",
+  "location": "Greenville, NC",
+  "bio": "Real animal shelter in Greenville, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "onslow",
+  "name": "Onslow County Animal Services",
+  "email": "shelter-onslow@verifiedpets.com",
+  "phone": "(910) 455-0182",
+  "location": "Jacksonville, NC",
+  "bio": "Real animal shelter in Jacksonville, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "stanly-humane",
+  "name": "Stanly County Humane Society",
+  "email": "shelter-stanly-humane@verifiedpets.com",
+  "phone": "(704) 983-7729",
+  "location": "Albemarle, NC",
+  "bio": "Real animal shelter in Albemarle, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "cabarrus-county",
+  "name": "Cabarrus County Animal Shelter",
+  "email": "shelter-cabarrus-county@verifiedpets.com",
+  "phone": "(704) 920-3298",
+  "location": "Concord, NC",
+  "bio": "Real animal shelter in Concord, NC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "pawmetto-lifeline",
+  "name": "Pawmetto Lifeline",
+  "email": "shelter-pawmetto-lifeline@verifiedpets.com",
+  "phone": "(803) 465-9150",
+  "location": "Columbia, SC",
+  "bio": "Real animal shelter in Columbia, SC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "jayne-boswell-florence",
+  "name": "Jayne H. Boswell Animal Shelter",
+  "email": "shelter-jayne-boswell-florence@verifiedpets.com",
+  "phone": "(843) 629-5456",
+  "location": "Florence, SC",
+  "bio": "Real animal shelter in Florence, SC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "hallie-hill",
+  "name": "Hallie Hill Animal Sanctuary",
+  "email": "shelter-hallie-hill@verifiedpets.com",
+  "phone": "(843) 889-3713",
+  "location": "Hollywood, SC",
+  "bio": "Real animal shelter in Hollywood, SC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "darlington-humane",
+  "name": "Darlington County Humane Society",
+  "email": "shelter-darlington-humane@verifiedpets.com",
+  "phone": "(843) 823-6080",
+  "location": "Hartsville, SC",
+  "bio": "Real animal shelter in Hartsville, SC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "saint-frances-georgetown",
+  "name": "Saint Frances Animal Center",
+  "email": "shelter-saint-frances-georgetown@verifiedpets.com",
+  "phone": "(843) 546-0780 ext. 306",
+  "location": "Georgetown, SC",
+  "bio": "Real animal shelter in Georgetown, SC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "marlboro-humane",
+  "name": "Humane Society of Marlboro County",
+  "email": "shelter-marlboro-humane@verifiedpets.com",
+  "phone": "(843) 479-3330",
+  "location": "Bennettsville, SC",
+  "bio": "Real animal shelter in Bennettsville, SC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "marion-county",
+  "name": "Marion County Animal Shelter",
+  "email": "shelter-marion-county@verifiedpets.com",
+  "phone": "(843) 423-8370",
+  "location": "Mullins, SC",
+  "bio": "Real animal shelter in Mullins, SC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "colleton-county",
+  "name": "Colleton County Animal Shelter",
+  "email": "shelter-colleton-county@verifiedpets.com",
+  "phone": "(843) 893-2651",
+  "location": "Walterboro, SC",
+  "bio": "Real animal shelter in Walterboro, SC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "york-humane",
+  "name": "Humane Society of York County",
+  "email": "shelter-york-humane@verifiedpets.com",
+  "phone": "(803) 802-0902",
+  "location": "Fort Mill, SC",
+  "bio": "Real animal shelter in Fort Mill, SC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "spartanburg-humane",
+  "name": "Spartanburg Humane Society",
+  "email": "shelter-spartanburg-humane@verifiedpets.com",
+  "phone": "(864) 583-4805",
+  "location": "Spartanburg, SC",
+  "bio": "Real animal shelter in Spartanburg, SC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "foster-paws",
+  "name": "Foster Paws Rescue",
+  "email": "shelter-foster-paws@verifiedpets.com",
+  "phone": "(864) 735-0755",
+  "location": "Lyman, SC",
+  "bio": "Real animal shelter in Lyman, SC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "greenwood-humane",
+  "name": "Humane Society of Greenwood",
+  "email": "shelter-greenwood-humane@verifiedpets.com",
+  "phone": "(864) 223-2498",
+  "location": "Greenwood, SC",
+  "bio": "Real animal shelter in Greenwood, SC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "florence-county",
+  "name": "Animal Shelter of Florence County",
+  "email": "shelter-florence-county@verifiedpets.com",
+  "phone": "(843) 665-3053",
+  "location": "Effingham, SC",
+  "bio": "Real animal shelter in Effingham, SC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "apl-hopkins",
+  "name": "Animal Protection League of South Carolina",
+  "email": "shelter-apl-hopkins@verifiedpets.com",
+  "phone": "(803) 783-2119",
+  "location": "Hopkins, SC",
+  "bio": "Real animal shelter in Hopkins, SC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ },
+ {
+  "key": "charleston-animal-society",
+  "name": "Charleston Animal Society",
+  "email": "shelter-charleston-animal-society@verifiedpets.com",
+  "phone": "(843) 747-4849",
+  "location": "North Charleston, SC",
+  "bio": "Real animal shelter in North Charleston, SC. These are real pets waiting for a home. Call the shelter to meet a pet and ask about adopting."
+ }
+]

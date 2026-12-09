@@ -25,14 +25,13 @@ There are no real payments: every payment step says "Demo - no real
 money moves" and there are no card fields anywhere in this project.
 """
 
+import json
 import os
 import sqlite3
 from functools import wraps
 
 from flask import Flask, flash, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
-
-import shelter_seed_data
 
 app = Flask(__name__)
 # A real site on the internet needs a long random secret key kept private.
@@ -172,11 +171,20 @@ def init_db(seed_demo=False):
             db.execute("ALTER TABLE pets ADD COLUMN %s %s" % (name, ddl))
     db.commit()
     if db.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0:
-        seed(db, seed_demo=seed_demo)
+        seed_demo_data(db, seed_demo=seed_demo)
+        db.commit()
+    # Shelter pets are seeded on their own guard, so a worker killed
+    # mid-seed does not leave the list half built forever: the next
+    # boot sees zero shelter pets and finishes the job, instead of
+    # seeing users > 0 and never seeding at all.
+    if db.execute(
+            "SELECT COUNT(*) FROM pets WHERE source = 'shelter'"
+            ).fetchone()[0] == 0:
+        seed_shelters(db)
         db.commit()
 
 
-def seed(db, seed_demo=False):
+def seed_demo_data(db, seed_demo=False):
     # Demo pets are only seeded for testing (seed_demo=True). The live
     # app never lists them: every pet on the live site is a real
     # shelter pet. The demo logins below are still seeded, so the
@@ -344,43 +352,66 @@ def seed(db, seed_demo=False):
             "INSERT INTO reviews (seller_id, buyer_name, rating, comment,"
             " created) VALUES (?, ?, ?, ?, ?)", r)
 
-    # Real shelter pets. The shelter accounts stand in for the
-    # real shelters, and every pet comes from shelter_seed_data.py -
+def seed_shelters(db):
+    # Real shelter pets, streamed from shelter_seed_data.jsonl (one
+    # JSON pet per line) in small batches, so seeding never holds the
+    # whole 12,652-pet list in memory. The shelter accounts stand in
+    # for the real shelters, and every pet comes from the seed file -
     # facts checked live on the shelters' own Adopt-a-Pet pages on
     # Dec 9, 2026. Nothing here is made up. The daily checker
     # (check_shelters.py) keeps this list fresh after seeding.
     import datetime as _dt
     today = _dt.date.today().isoformat()
+    with open(os.path.join(BASE_DIR, "shelter_seed_users.json"),
+              encoding="utf-8") as f:
+        shelter_users = json.load(f)
+    # Every shelter account shares one login password that is never
+    # used to log in, so one password hash is computed and reused
+    # for all 90 instead of hashing 90 times at boot.
+    shelter_hash = generate_password_hash("shelter-no-login")
     shelter_ids = {}
-    for su in shelter_seed_data.SHELTER_USERS:
-        cur = db.execute(
-            "INSERT INTO users (name, email, password_hash, role, phone,"
-            " location, bio, id_checked, phone_checked, past_sales,"
-            " member_since) VALUES (?, ?, ?, 'seller', ?, ?, ?, 1, 1, 0,"
-            " 'Dec 2026')",
-            (su["name"], su["email"],
-             generate_password_hash("shelter-no-login"), su["phone"],
-             su["location"], su["bio"]))
-        shelter_ids[su["key"]] = cur.lastrowid
-    for p in shelter_seed_data.SHELTER_PETS:
+    for su in shelter_users:
         db.execute(
-            "INSERT INTO pets (name, species, breed, age_months, age_label,"
-            " size, gender, price, location, seller_id, photo, description,"
-            " verified, verification_status, vet_name, vet_clinic, vet_date,"
-            " vaccines, health_note, spayed_neutered, status, source,"
-            " external_id, shelter_name, shelter_phone, shelter_address,"
-            " shelter_url, last_seen, missed_checks)"
-            " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'verified',"
-            " ?, ?, ?, ?, ?, ?, 'available', 'shelter', ?, ?, ?, ?, ?, ?,"
-            " 0)",
-            (p["name"], p["species"], p["breed"], p["age_months"],
-             p["age_label"], p["size"], p["gender"], p["price"],
-             p["location"], shelter_ids[p["shelter_key"]], p["photo"],
-             p["description"], p["vet_name"], p["vet_clinic"],
-             p["vet_date"], p["vaccines"], p["health_note"],
-             p["spayed_neutered"], p["external_id"], p["shelter_name"],
-             p["shelter_phone"], p["shelter_address"], p["shelter_url"],
-             today))
+            "INSERT OR IGNORE INTO users (name, email, password_hash,"
+            " role, phone, location, bio, id_checked, phone_checked,"
+            " past_sales, member_since) VALUES (?, ?, ?, 'seller', ?, ?,"
+            " ?, 1, 1, 0, 'Dec 2026')",
+            (su["name"], su["email"], shelter_hash, su["phone"],
+             su["location"], su["bio"]))
+        shelter_ids[su["key"]] = db.execute(
+            "SELECT id FROM users WHERE email = ?",
+            (su["email"],)).fetchone()["id"]
+    pet_sql = (
+        "INSERT INTO pets (name, species, breed, age_months, age_label,"
+        " size, gender, price, location, seller_id, photo, description,"
+        " verified, verification_status, vet_name, vet_clinic, vet_date,"
+        " vaccines, health_note, spayed_neutered, status, source,"
+        " external_id, shelter_name, shelter_phone, shelter_address,"
+        " shelter_url, last_seen, missed_checks)"
+        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'verified',"
+        " ?, ?, ?, ?, ?, ?, 'available', 'shelter', ?, ?, ?, ?, ?, ?,"
+        " 0)")
+    batch = []
+    with open(os.path.join(BASE_DIR, "shelter_seed_data.jsonl"),
+              encoding="utf-8") as f:
+        for line in f:
+            p = json.loads(line)
+            batch.append((
+                p["name"], p["species"], p["breed"], p["age_months"],
+                p["age_label"], p["size"], p["gender"], p["price"],
+                p["location"], shelter_ids[p["shelter_key"]], p["photo"],
+                p["description"], p["vet_name"], p["vet_clinic"],
+                p["vet_date"], p["vaccines"], p["health_note"],
+                p["spayed_neutered"], p["external_id"], p["shelter_name"],
+                p["shelter_phone"], p["shelter_address"], p["shelter_url"],
+                today))
+            if len(batch) >= 500:
+                db.executemany(pet_sql, batch)
+                db.commit()
+                batch = []
+    if batch:
+        db.executemany(pet_sql, batch)
+        db.commit()
 
 
 # ---------- helpers ----------
@@ -499,38 +530,63 @@ def index():
     location = request.args.get("location", "")
     max_price = request.args.get("max_price", "")
     query = request.args.get("q", "").strip()
-    sql = ("SELECT p.*, u.name AS seller_name FROM pets p"
-           " JOIN users u ON u.id = p.seller_id"
-           " WHERE p.verified = 1 AND p.status = 'available'")
+    try:
+        page = int(request.args.get("page", "1"))
+    except ValueError:
+        page = 1
+    page = max(page, 1)
+    filters = {"species": species, "breed": breed, "size": size,
+               "location": location, "max_price": max_price, "q": query}
+    base_where = " WHERE p.verified = 1 AND p.status = 'available'"
+    filter_sql = ""
     params = []
     if species:
-        sql += " AND p.species = ?"
+        filter_sql += " AND p.species = ?"
         params.append(species)
     if breed:
-        sql += " AND p.breed LIKE ?"
+        filter_sql += " AND p.breed LIKE ?"
         params.append("%" + breed + "%")
     if size:
-        sql += " AND p.size = ?"
+        filter_sql += " AND p.size = ?"
         params.append(size)
     if location:
-        sql += " AND p.location LIKE ?"
+        filter_sql += " AND p.location LIKE ?"
         params.append("%" + location + "%")
     if max_price:
         try:
-            sql += " AND p.price <= ?"
+            filter_sql += " AND p.price <= ?"
             params.append(int(max_price))
         except ValueError:
             pass
     if query:
-        sql += " AND (p.name LIKE ? OR p.breed LIKE ? OR p.description LIKE ?)"
+        filter_sql += (" AND (p.name LIKE ? OR p.breed LIKE ?"
+                       " OR p.description LIKE ?)")
         params += ["%" + query + "%"] * 3
-    sql += " ORDER BY p.price ASC"
-    base_sql = sql.replace(
-        " WHERE p.verified = 1 AND p.status = 'available'",
-        " WHERE p.verified = 1 AND p.status = 'available'"
-        " AND p.source = ?")
-    shelter_pets = db.execute(base_sql, ["shelter"] + params).fetchall()
-    demo_pets = db.execute(base_sql, ["demo"] + params).fetchall()
+    # Local shelters first: Eden, then Rockingham County, then the
+    # rest in the order they joined. Inside a shelter, cheapest
+    # first. (Shelter accounts are seeded in that order, so
+    # seller_id carries it.) The home page is paged, so only one
+    # page of shelter pets is loaded and rendered at a time; the
+    # count below comes from a COUNT query, not the page.
+    order = " ORDER BY p.seller_id ASC, p.price ASC, p.name ASC"
+    select = ("SELECT p.*, u.name AS seller_name FROM pets p"
+              " JOIN users u ON u.id = p.seller_id")
+    shelter_total = db.execute(
+        "SELECT COUNT(*) FROM pets p"
+        " JOIN users u ON u.id = p.seller_id"
+        + base_where + " AND p.source = 'shelter'" + filter_sql,
+        params).fetchone()[0]
+    PAGE_SIZE = 48
+    total_pages = max(1, -(-shelter_total // PAGE_SIZE))
+    page = min(page, total_pages)
+    offset = (page - 1) * PAGE_SIZE
+    shelter_pets = db.execute(
+        select + base_where + " AND p.source = 'shelter'" + filter_sql
+        + order + " LIMIT ? OFFSET ?",
+        params + [PAGE_SIZE, offset]).fetchall()
+    demo_pets = db.execute(
+        select + base_where + " AND p.source = 'demo'" + filter_sql
+        + order, params).fetchall()
     breeds = [r["breed"] for r in db.execute(
         "SELECT DISTINCT breed FROM pets WHERE verified = 1 ORDER BY breed")]
     locations = [r["location"] for r in db.execute(
@@ -541,12 +597,20 @@ def index():
         fav_ids = {r["pet_id"] for r in db.execute(
             "SELECT pet_id FROM favorites WHERE user_id = ?",
             (current_user()["id"],))}
+
+    def _page_url(p):
+        args = {k: v for k, v in filters.items() if v}
+        args["page"] = p
+        return url_for("index", **args)
+
     return render_template("index.html", shelter_pets=shelter_pets,
                            demo_pets=demo_pets, breeds=breeds,
                            locations=locations, fav_ids=fav_ids,
-                           filters={"species": species, "breed": breed,
-                                    "size": size, "location": location,
-                                    "max_price": max_price, "q": query})
+                           filters=filters, shelter_total=shelter_total,
+                           page=page, total_pages=total_pages,
+                           prev_url=_page_url(page - 1) if page > 1 else None,
+                           next_url=_page_url(page + 1)
+                           if page < total_pages else None)
 
 
 @app.route("/pet/<int:pet_id>")

@@ -231,7 +231,7 @@ and run it again.
 - `static/images/` — the pet photos
 - `requirements.txt` — Flask and requests
 - `check_shelters.py` — the daily shelter check (see above)
-- `shelter_seed_data.py` — the real shelter pets, checked Dec 9, 2026
+- `shelter_seed_data.jsonl` + `shelter_seed_users.json` — the real shelter pets, checked Dec 9, 2026
 - `build_shelter_seed.py` — rebuilds the seed data from saved pages
 - `test_app.py` — automatic tests (run with `python3 test_app.py`)
 - `test_check_shelters.py` — tests for the shelter checker, using

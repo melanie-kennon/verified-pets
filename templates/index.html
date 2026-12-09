@@ -62,7 +62,7 @@ checked against the shelters' own pages every day. You cannot buy a
 shelter pet here — call the shelter to meet the pet and ask about
 adopting. The adoption fee is shown on each pet. Every pet shown here
 has its own real photo.</p>
-<p><strong>{{ shelter_pets|length }} real shelter pet{{ 's' if shelter_pets|length != 1 }}</strong></p>
+<p><strong>{{ shelter_total }} real shelter pet{{ 's' if shelter_total != 1 }}</strong></p>
 <div class="row">
   {% for pet in shelter_pets %}
   {% include "_pet_card.html" %}
@@ -70,6 +70,14 @@ has its own real photo.</p>
   <p>No real shelter pets match that search. Try clearing a filter.</p>
   {% endfor %}
 </div>
+
+{% if total_pages > 1 %}
+<nav aria-label="More shelter pets" class="my-3">
+  {% if prev_url %}<a class="btn btn-outline-secondary" href="{{ prev_url }}">&larr; Previous page</a>{% endif %}
+  <span class="mx-2">Page {{ page }} of {{ total_pages }}</span>
+  {% if next_url %}<a class="btn btn-outline-secondary" href="{{ next_url }}">Next page &rarr;</a>{% endif %}
+</nav>
+{% endif %}
 
 {% if demo_pets %}
 <h2>Demo pets — made-up examples</h2>
